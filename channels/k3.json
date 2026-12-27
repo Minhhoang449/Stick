@@ -1,0 +1,20 @@
+{
+  "id": "k3",
+  "name": "ParadoxLoop Stories",
+  "handle": "@ParadoxLoopStories",
+  "language": "en-US",
+  "niche": "Everyday psychology, reality glitches & paradoxes",
+  "mascot": "White round-headed 2D stick figure. Puzzled thinker in magenta hoodie, cyan triangular puzzle",
+  "palette": {
+    "coat": "#DB2777",
+    "from": "#4C1D95",
+    "to": "#2E1065",
+    "accent": "#67E8F9"
+  },
+  "voice": {
+    "name": "Serene Bowl",
+    "speed": 1,
+    "tone": "Calm and curious. Inner disagreements and everyday dialogue in plain English."
+  },
+  "lens": "Make the viewer experience a mental paradox, ordinary habit or glitch. Distinguish an imagined thought experiment from evidence."
+}

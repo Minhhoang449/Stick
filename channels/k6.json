@@ -1,0 +1,20 @@
+{
+  "id": "k6",
+  "name": "RuleList Stories",
+  "handle": "@RuleListStories",
+  "language": "en-US",
+  "niche": "Rules horror & second-person thriller stories",
+  "mascot": "White round-headed 2D stick figure. Alert sidelong glance, slate work jacket, blank badge, paper rules and small torch",
+  "palette": {
+    "coat": "#475569",
+    "from": "#0B2B2B",
+    "to": "#041414",
+    "accent": "#FDE0AB"
+  },
+  "voice": {
+    "name": "Wise Lighthouse",
+    "speed": 1,
+    "tone": "Low measured unease. Manager, coworker, radio or unseen visitor."
+  },
+  "lens": "Second person, PG-13 suspense through implication. Invent a new location and its rules per episode. Let rules live on props in the scene."
+}

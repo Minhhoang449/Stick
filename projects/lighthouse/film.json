@@ -1,0 +1,43 @@
+{
+  "channel": "k6",
+  "topic": "The tide keeper's missing shadow",
+  "fps": 30,
+  "chapters": [
+    {
+      "id": "beacon",
+      "title": "The empty watch",
+      "shots": [
+        {
+          "id": "incoming",
+          "frames": 120,
+          "idea": "A lighthouse sweeps its beam across a watchman's oilskin and an empty pier in rough water."
+        }
+      ],
+      "cues": [
+        {
+          "start": 8,
+          "end": 111,
+          "text": "Your first shift starts at low tide."
+        }
+      ]
+    },
+    {
+      "id": "window",
+      "title": "A visitor",
+      "shots": [
+        {
+          "id": "arrival",
+          "frames": 120,
+          "idea": "A wall shadow raises a warning hand a moment before the keeper turns."
+        }
+      ],
+      "cues": [
+        {
+          "start": 4,
+          "end": 112,
+          "text": "Your shadow got here first."
+        }
+      ]
+    }
+  ]
+}

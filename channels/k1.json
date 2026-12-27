@@ -1,0 +1,20 @@
+{
+  "id": "k1",
+  "name": "BentRule Stories",
+  "handle": "@BentRuleStories",
+  "language": "en-US",
+  "niche": "What if scenarios & strange world rules",
+  "mascot": "White round-headed 2D stick figure. Curious raised brow, cobalt hoodie, luminous yellow question bolt",
+  "palette": {
+    "coat": "#2563EB",
+    "from": "#172554",
+    "to": "#1E3A8A",
+    "accent": "#FACC15"
+  },
+  "voice": {
+    "name": "Chatty Porch",
+    "speed": 1,
+    "tone": "Flexible, energetic curiosity. Contrast a fast friend with a dry authority figure."
+  },
+  "lens": "Explore the social consequences of one unusual power or rule in everyday places. Let the premise change how the world moves."
+}

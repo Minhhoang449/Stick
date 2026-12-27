@@ -1,0 +1,663 @@
+{
+  "channel": "k1",
+  "topic": "Borrowed Light • What if you caught a falling star?",
+  "renderer": "skia-gl",
+  "speech": false,
+  "fps": 30,
+  "tracks": [],
+  "chapters": [
+    {
+      "id": "nightfall",
+      "title": "The catch",
+      "shots": [
+        {
+          "id": "meteor",
+          "frames": 120,
+          "idea": "A meteor grazes the clock tower and streaks across the rooftops.",
+          "camera": "wide",
+          "energy": 0.95,
+          "beat": "question",
+          "second": 0,
+          "opens": "star"
+        },
+        {
+          "id": "catch",
+          "frames": 120,
+          "idea": "A boy catches a gold star with both hands.",
+          "camera": "portrait",
+          "energy": 0.85,
+          "beat": "reveal",
+          "second": 4,
+          "closes": "star"
+        },
+        {
+          "id": "wink",
+          "frames": 90,
+          "idea": "A star winks in cupped hands.",
+          "camera": "macro",
+          "energy": 0.6,
+          "second": 8
+        },
+        {
+          "id": "loss",
+          "frames": 150,
+          "idea": "A blackout spreads in a wave along the river.",
+          "camera": "aerial",
+          "energy": 0.95,
+          "beat": "stakes",
+          "second": 11,
+          "opens": "lights"
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 112,
+          "text": "What would you do if you caught a star?"
+        },
+        {
+          "start": 129,
+          "end": 194,
+          "text": "I caught one."
+        },
+        {
+          "start": 249,
+          "end": 314,
+          "text": "It blinked."
+        },
+        {
+          "start": 339,
+          "end": 436,
+          "text": "And every light in the city went out."
+        }
+      ],
+      "actions": [
+        {
+          "id": "catch",
+          "frame": 155
+        },
+        {
+          "id": "wink",
+          "frame": 276
+        },
+        {
+          "id": "loss",
+          "frame": 367
+        }
+      ]
+    },
+    {
+      "id": "signal",
+      "title": "A light across the water",
+      "shots": [
+        {
+          "id": "back",
+          "frames": 120,
+          "idea": "The clock spins backwards past a flock of swifts.",
+          "camera": "reverse",
+          "energy": 0.55,
+          "second": 16
+        },
+        {
+          "id": "home",
+          "frames": 150,
+          "idea": "Milo waits on his rooftop as evening falls.",
+          "camera": "wide",
+          "energy": 0.3,
+          "second": 20
+        },
+        {
+          "id": "island",
+          "frames": 150,
+          "idea": "Across the water a single coral window stands out.",
+          "camera": "pan",
+          "energy": 0.35,
+          "second": 25
+        },
+        {
+          "id": "grandma",
+          "frames": 180,
+          "idea": "A woman in round glasses taps a lamp.",
+          "camera": "medium",
+          "energy": 0.48,
+          "second": 30,
+          "opens": "signal"
+        },
+        {
+          "id": "read",
+          "frames": 120,
+          "idea": "Milo's eyes catch the light and his head tilts.",
+          "camera": "close",
+          "energy": 0.32,
+          "beat": "reveal",
+          "second": 36
+        },
+        {
+          "id": "reply",
+          "frames": 150,
+          "idea": "The boy returns three flashes with his flashlight.",
+          "camera": "medium",
+          "energy": 0.55,
+          "second": 40
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 74,
+          "text": "A few minutes earlier…"
+        },
+        {
+          "start": 129,
+          "end": 197,
+          "text": "That’s me. The blue hoodie."
+        },
+        {
+          "start": 279,
+          "end": 359,
+          "text": "Grandma lived across the river."
+        },
+        {
+          "start": 429,
+          "end": 552,
+          "text": "Every night, she’d flash her lamp three times."
+        },
+        {
+          "start": 609,
+          "end": 675,
+          "text": "Our code for “I love you.”"
+        },
+        {
+          "start": 729,
+          "end": 794,
+          "text": "I’d flash mine back."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "supper",
+      "title": "One little sip",
+      "shots": [
+        {
+          "id": "oops",
+          "frames": 120,
+          "idea": "A bright point curves earthward. Milo looks up.",
+          "camera": "tilt",
+          "energy": 0.78,
+          "second": 45
+        },
+        {
+          "id": "wash",
+          "frames": 120,
+          "idea": "The star stretches a laundry line and rebounds.",
+          "camera": "tracking",
+          "energy": 0.9,
+          "second": 49
+        },
+        {
+          "id": "lap",
+          "frames": 120,
+          "idea": "Two palms lift a dizzy little star.",
+          "camera": "close",
+          "energy": 0.77,
+          "second": 53,
+          "callback": "Two palms lift a dizzy little star."
+        },
+        {
+          "id": "sniff",
+          "frames": 120,
+          "idea": "The curious star leans over the lamp lens.",
+          "camera": "detail",
+          "energy": 0.48,
+          "second": 57
+        },
+        {
+          "id": "sip",
+          "frames": 90,
+          "idea": "Golden beads of light pour from the flashlight.",
+          "camera": "macro",
+          "energy": 0.73,
+          "beat": "reveal",
+          "second": 61
+        },
+        {
+          "id": "street",
+          "frames": 120,
+          "idea": "Street lamps drain in sequence like a straw.",
+          "camera": "tracking",
+          "energy": 0.86,
+          "second": 64
+        },
+        {
+          "id": "gulp",
+          "frames": 120,
+          "idea": "Ribbons of light spiral into the star over the city.",
+          "camera": "aerial",
+          "energy": 1,
+          "second": 68,
+          "callback": "Ribbons of light spiral into the star over the city."
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 106,
+          "text": "That night, something answered first."
+        },
+        {
+          "start": 129,
+          "end": 203,
+          "text": "It bounced off a clothesline…"
+        },
+        {
+          "start": 249,
+          "end": 314,
+          "text": "…and landed in my hands."
+        },
+        {
+          "start": 369,
+          "end": 434,
+          "text": "It sniffed my flashlight."
+        },
+        {
+          "start": 489,
+          "end": 554,
+          "text": "One little sip."
+        },
+        {
+          "start": 579,
+          "end": 659,
+          "text": "Then it found the streetlights."
+        }
+      ],
+      "actions": [
+        {
+          "id": "sip",
+          "frame": 525
+        },
+        {
+          "id": "gulp",
+          "frame": 786
+        }
+      ]
+    },
+    {
+      "id": "silence",
+      "title": "Someone else is waiting",
+      "shots": [
+        {
+          "id": "empty",
+          "frames": 180,
+          "idea": "Grandma holds her lifeless light in a cold room.",
+          "camera": "window",
+          "energy": 0.09,
+          "second": 72
+        },
+        {
+          "id": "shake",
+          "frames": 150,
+          "idea": "Milo shakes his flashlight upside down.",
+          "camera": "portrait",
+          "energy": 0.25,
+          "second": 78
+        },
+        {
+          "id": "up",
+          "frames": 150,
+          "idea": "The star stares into the sky.",
+          "camera": "low",
+          "energy": 0.36,
+          "second": 83
+        },
+        {
+          "id": "family",
+          "frames": 150,
+          "idea": "A constellation sends the same greeting.",
+          "camera": "sky",
+          "energy": 0.4,
+          "second": 88,
+          "opens": "home"
+        },
+        {
+          "id": "miss",
+          "frames": 150,
+          "idea": "A single tear and the star reflected in Milo's eyes.",
+          "camera": "close",
+          "energy": 0.2,
+          "beat": "reveal",
+          "second": 93
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 92,
+          "text": "Even Grandma’s window went dark."
+        },
+        {
+          "start": 189,
+          "end": 269,
+          "text": "I tried to give the light back."
+        },
+        {
+          "start": 339,
+          "end": 436,
+          "text": "But the little thing kept looking up."
+        },
+        {
+          "start": 489,
+          "end": 557,
+          "text": "Three blinks. Way up there."
+        },
+        {
+          "start": 639,
+          "end": 722,
+          "text": "Someone was waiting for it, too."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "tower",
+      "title": "The highest roof",
+      "shots": [
+        {
+          "id": "goal",
+          "frames": 120,
+          "idea": "The silhouette of a clock tower looms in the moonlight.",
+          "camera": "tilt",
+          "energy": 0.65,
+          "second": 98
+        },
+        {
+          "id": "dash",
+          "frames": 120,
+          "idea": "Milo sprints past shuttered shops, star following.",
+          "camera": "tracking",
+          "energy": 0.72,
+          "second": 102
+        },
+        {
+          "id": "steps",
+          "frames": 120,
+          "idea": "The pair climb the clock tower stairs.",
+          "camera": "side",
+          "energy": 0.8,
+          "second": 106
+        },
+        {
+          "id": "gear",
+          "frames": 90,
+          "idea": "Two brass cogwheels turn with a tiny star darting between them.",
+          "camera": "insert",
+          "energy": 0.84,
+          "second": 110
+        },
+        {
+          "id": "door",
+          "frames": 90,
+          "idea": "A hatch opens onto a windy ledge.",
+          "camera": "low",
+          "energy": 0.9,
+          "second": 113
+        },
+        {
+          "id": "try",
+          "frames": 120,
+          "idea": "Milo throws the star above the clouds.",
+          "camera": "medium",
+          "energy": 0.68,
+          "second": 116
+        },
+        {
+          "id": "fall",
+          "frames": 90,
+          "idea": "The star rises, stalls, then falls back.",
+          "camera": "sky",
+          "energy": 0.88,
+          "second": 120
+        },
+        {
+          "id": "bonk",
+          "frames": 90,
+          "idea": "The star lands on his head. A bad idea dawns.",
+          "camera": "close",
+          "energy": 0.67,
+          "second": 123
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 74,
+          "text": "We needed a higher roof."
+        },
+        {
+          "start": 249,
+          "end": 314,
+          "text": "Two hundred steps."
+        },
+        {
+          "start": 369,
+          "end": 434,
+          "text": "One very narrow gap."
+        },
+        {
+          "start": 549,
+          "end": 626,
+          "text": "I threw it as high as I could."
+        },
+        {
+          "start": 759,
+          "end": 824,
+          "text": "It came back."
+        }
+      ],
+      "actions": [
+        {
+          "id": "door",
+          "frame": 482
+        },
+        {
+          "id": "bonk",
+          "frame": 776
+        }
+      ]
+    },
+    {
+      "id": "spring",
+      "title": "The second hand",
+      "shots": [
+        {
+          "id": "idea",
+          "frames": 90,
+          "idea": "A long brass clock hand ticks toward the twelve.",
+          "camera": "insert",
+          "energy": 0.84,
+          "second": 126
+        },
+        {
+          "id": "sit",
+          "frames": 120,
+          "idea": "A star settles on the tip of a flexible clock hand.",
+          "camera": "wide",
+          "energy": 0.9,
+          "second": 129
+        },
+        {
+          "id": "bend",
+          "frames": 90,
+          "idea": "The boy pulls back on the gleaming tip.",
+          "camera": "macro",
+          "energy": 0.94,
+          "second": 133
+        },
+        {
+          "id": "strain",
+          "frames": 90,
+          "idea": "A straining face in the cold wind, grip slipping.",
+          "camera": "tight",
+          "energy": 1,
+          "second": 136
+        },
+        {
+          "id": "three",
+          "frames": 120,
+          "idea": "The clock spring bows and tensions.",
+          "camera": "dial",
+          "energy": 0.98,
+          "second": 139
+        },
+        {
+          "id": "launch",
+          "frames": 120,
+          "idea": "A spring-loaded arc fires the star into the Milky Way.",
+          "camera": "vertical",
+          "energy": 1,
+          "beat": "climax",
+          "second": 143
+        },
+        {
+          "id": "wait",
+          "frames": 120,
+          "idea": "Milo waits on a roof in darkness.",
+          "camera": "portrait",
+          "energy": 0.15,
+          "second": 147,
+          "holdReason": "Hold through silence before the star returns"
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 74,
+          "text": "Then I heard the clock."
+        },
+        {
+          "start": 99,
+          "end": 204,
+          "text": "The second hand was a perfect diving board."
+        },
+        {
+          "start": 219,
+          "end": 284,
+          "text": "I pulled."
+        },
+        {
+          "start": 309,
+          "end": 374,
+          "text": "A little further…"
+        },
+        {
+          "start": 390,
+          "end": 420,
+          "text": "Three."
+        },
+        {
+          "start": 426,
+          "end": 456,
+          "text": "Two."
+        },
+        {
+          "start": 462,
+          "end": 492,
+          "text": "One."
+        }
+      ],
+      "actions": [
+        {
+          "id": "launch",
+          "frame": 542
+        }
+      ]
+    },
+    {
+      "id": "homecoming",
+      "title": "Three of us",
+      "shots": [
+        {
+          "id": "ignite",
+          "frames": 120,
+          "idea": "A point ignites alongside the constellation and spills sparks.",
+          "camera": "sky",
+          "energy": 0.5,
+          "beat": "release",
+          "second": 151,
+          "closes": "home"
+        },
+        {
+          "id": "cascade",
+          "frames": 180,
+          "idea": "Gold falls over the river and the windows warm up.",
+          "camera": "aerial",
+          "energy": 0.68,
+          "second": 155,
+          "closes": "lights"
+        },
+        {
+          "id": "again",
+          "frames": 150,
+          "idea": "Grandma lights the window in the familiar pattern.",
+          "camera": "window",
+          "energy": 0.44,
+          "second": 161,
+          "callback": "Grandma lights the window in the familiar pattern."
+        },
+        {
+          "id": "answer",
+          "frames": 150,
+          "idea": "Milo answers from the tower, smiling.",
+          "camera": "medium",
+          "energy": 0.4,
+          "second": 166,
+          "callback": "Milo answers from the tower, smiling."
+        },
+        {
+          "id": "last",
+          "frames": 270,
+          "idea": "A last greeting from the stars above the whole city.",
+          "camera": "wide",
+          "energy": 0.28,
+          "second": 171,
+          "closes": "signal",
+          "callback": "A last greeting from the stars above the whole city."
+        }
+      ],
+      "cues": [
+        {
+          "start": 9,
+          "end": 74,
+          "text": "There."
+        },
+        {
+          "start": 129,
+          "end": 229,
+          "text": "It sent every last drop of light back."
+        },
+        {
+          "start": 309,
+          "end": 380,
+          "text": "Grandma blinked three times."
+        },
+        {
+          "start": 459,
+          "end": 524,
+          "text": "I blinked back."
+        },
+        {
+          "start": 609,
+          "end": 675,
+          "text": "Now there are three of us."
+        }
+      ],
+      "actions": [
+        {
+          "id": "ignite",
+          "frame": 24
+        }
+      ]
+    }
+  ],
+  "masterTrimDb": -1.1
+}

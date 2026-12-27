@@ -1,0 +1,20 @@
+{
+  "id": "k4",
+  "name": "EraDay Stories",
+  "handle": "@EraDayStories",
+  "language": "en-US",
+  "niche": "Everyday life & humor across history",
+  "mascot": "White round-headed 2D stick figure. Wry sideways glance, brick-red hooded tunic, parchment scroll",
+  "palette": {
+    "coat": "#B91C1C",
+    "from": "#451A03",
+    "to": "#7C2D12",
+    "accent": "#FDE09B"
+  },
+  "voice": {
+    "name": "Learned Globe",
+    "speed": 1,
+    "tone": "Witty, precise. Alternate narrator Wise Lighthouse. Comic exchanges among ordinary workers."
+  },
+  "lens": "Discover history through ordinary chores, trades and local customs. Check the period, flag invented dialogue and cite historical claims."
+}

@@ -1,0 +1,20 @@
+{
+  "id": "k5",
+  "name": "CaseTurn Stories",
+  "handle": "@CaseTurnStories",
+  "language": "en-US",
+  "niche": "True heists, escapes, cons & mysteries",
+  "mascot": "White round-headed 2D stick figure. Analytical gaze, high-collar violet jacket, manila case file",
+  "palette": {
+    "coat": "#7C3AED",
+    "from": "#0F172A",
+    "to": "#1E1B4B",
+    "accent": "#FBBF24"
+  },
+  "voice": {
+    "name": "Firm Stamp",
+    "speed": 1,
+    "tone": "Crisp investigative tone. Label dramatized interviews and exchanges."
+  },
+  "lens": "Reconstruct real turning points with verifiable sources. Separate facts from conjecture, avoid graphic treatment and fabricated evidence."
+}

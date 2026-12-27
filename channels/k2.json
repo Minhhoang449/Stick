@@ -1,0 +1,20 @@
+{
+  "id": "k2",
+  "name": "DayLog Survival",
+  "handle": "@DayLogSurvival",
+  "language": "en-US",
+  "niche": "Day-by-day survival & endurance stories",
+  "mascot": "White round-headed 2D stick figure. Steady eyes, safety-orange hoodie, headlamp and flashlight",
+  "palette": {
+    "coat": "#EA580C",
+    "from": "#0F172A",
+    "to": "#1E293B",
+    "accent": "#FB923C"
+  },
+  "voice": {
+    "name": "Dramatic Tophat",
+    "speed": 1,
+    "tone": "Tense but clear on dates and resources. Self-talk, family or a distant radio voice."
+  },
+  "lens": "Show time and scarce resources through wear, repairs, light, shifting habits and choices. Track what has been used."
+}
