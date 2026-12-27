@@ -77,7 +77,22 @@ const wardrobe: Record<Channel, Partial<FigureProps>> = {
     ),
   },
   k3: { hair: "tuft", glasses: true },
-  k4: { hair: "bun", hairColor: "#532b24", scarf: "#b67a43" },
+  k4: {
+    hair: "none",
+    scarf: "#b67a43",
+    headwear: (
+      <g>
+        <path
+          d="M-58 -7 Q-68 -32 -52 -49 L-63 -51 L-35 -61 L-40 -73 L-13 -66 Q14 -85 46 -60 L58 -62 L52 -50 Q66 -34 59 -12 L47 -33 Q29 -33 14 -48 Q-2 -34 -26 -34 L-18 -44 Q-32 -33 -49 -32 Z"
+          fill="#532b24"
+          stroke="#181522"
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+        <path d="M-10 -61 Q11 -74 34 -60 Q11 -65 -10 -55Z" fill="#a15636" />
+      </g>
+    ),
+  },
   k5: {
     hair: "none",
     scarf: "#421979",
