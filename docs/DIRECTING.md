@@ -136,7 +136,7 @@ node muse/cli.mjs check floating-station
 node muse/cli.mjs render floating-station --mode draft
 ```
 
-Thay `floating-station` bằng mã tập thật. Thêm `--gpu` vào lệnh render cho Skia. Mở `out/<id>/draft/`. Sau mỗi lần dựng, `review.md` liệt kê mốc toàn phim, khung trong chương và cảnh cần xem. `qa.json` chứa dữ liệu gốc. Báo cáo mới ghi đè báo cáo cũ cùng chế độ. Lưu nhật ký riêng, chẳng hạn `projects/<id>/review-log.md` và giữ bản A của đoạn cần so trước khi dựng B.
+Thay `floating-station` bằng mã tập thật. Mở `out/<id>/draft/`. Sau mỗi lần dựng, `review.md` liệt kê mốc toàn phim, khung trong chương và cảnh cần xem. `qa.json` chứa dữ liệu gốc. Báo cáo mới ghi đè báo cáo cũ cùng chế độ. Lưu nhật ký riêng, chẳng hạn `projects/<id>/review-log.md` và giữ bản A của đoạn cần so trước khi dựng B.
 
 ### Xem theo từng mục đích
 
@@ -175,7 +175,7 @@ Mỗi ghi chú nên nêu mốc, bằng chứng, ảnh hưởng, thay đổi ho�
 
 ```sh
 node muse/cli.mjs render floating-station --mode preview
-node muse/cli.mjs render floating-station --mode final --gpu
+node muse/cli.mjs render floating-station --mode final
 ```
 
-Với Remotion trên máy không có NVENC, bỏ `--gpu`. Skia yêu cầu GPU ở cả hai lệnh. Kiểm lại bản final ở kích thước thật, đặc biệt nét mảnh, phụ đề, điểm nối, khung cuối và âm thanh. Bàn giao video, SRT khi có, nguồn dự án, báo cáo và ghi chú sửa. Phân biệt rõ điều đã trực tiếp kiểm tra với điều còn là dự kiến.
+Kiểm lại bản final ở kích thước thật, đặc biệt nét mảnh, phụ đề, điểm nối, khung cuối và âm thanh. Bàn giao video, SRT khi có, nguồn dự án, báo cáo và ghi chú sửa. Phân biệt rõ điều đã trực tiếp kiểm tra với điều còn là dự kiến.

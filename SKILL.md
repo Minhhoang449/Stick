@@ -5,7 +5,13 @@ description: Write, direct, animate, edit and review original 16:9 long-form sti
 
 # MUSE Long-form
 
-Start at the folder containing package.json. Read START-HERE.md, docs/DIRECTING.md, the requested channels/kN.json and the episode brief. Use docs/MUSE.md for file formats and docs/EDITING.md for timeline, QA and GPU details. Any legacy Shorts instructions belong to a separate workflow. Talk to the user in their language. Default on-screen writing for these six channels is US English.
+Start at the folder containing package.json. Read START-HERE.md, docs/DIRECTING.md, the requested channels/kN.json and the episode brief. Use docs/MUSE.md for file formats and docs/EDITING.md for timeline, QA and CPU details. Any legacy Shorts instructions belong to a separate workflow. Talk to the user in their language. Default on-screen writing for these six channels is US English.
+
+## Frame the action
+
+Read docs/VISUALS.md and references/visual-grammar.md. Inspect assets/template/kit.tsx and the makeShots function in assets/examples/lost-phone-16x9/Film.tsx. These upstream examples demonstrate craft. Their short runtimes, voice setup and cut patterns are optional. For long-form use the project's CLI and timeline.
+
+Start with the offline Host, Figure, poses, grip, ShotCamera, Light and FloorShadow exports of engine/stage.tsx, or the Skia tools in engine/studio.py. Feel free to extend or replace them to fit the topic. Keep a legible silhouette, expressive eyes, believable contact and motivated lighting. Make different lenses change actual framing. Time each cut to an event. When asked for a film, deliver the runnable scenes and render the cut when tools permit. A storyboard is a planning artifact.
 
 ## Direct a new episode
 
@@ -20,6 +26,6 @@ Start with what changes for someone in this particular world. Consider another v
 
 ## Make and revise the cut
 
-Write projects/<id>/film.json and original TSX chapters directly. For a trusted local Skia GPU project use art.py instead. Keep speech false for the current silent-narration workflow. Use only available, authorized media. Review generated code before executing. Use check and render in draft mode before final delivery when tooling is available.
+Write projects/<id>/film.json and original TSX chapters directly. For a trusted local Skia CPU project use art.py instead. Keep speech false for the current silent-narration workflow. Use only available, authorized media. Review generated code before executing. Use check and render in draft mode before final delivery when tooling is available.
 
 Follow section 6 of docs/DIRECTING.md. Watch the actual draft, compare the muted cut with the full mix when present, and examine joins. Use review.md, qa.json and sheet.jpg to locate issues. They cannot certify the acting, predict retention or prove that a film has been watched. Inspect repetitions across channels and keep purposeful echoes. Save notes and a recoverable baseline separately. Fix observed problems in the source, rerender and compare A/B in context. Recheck the final export. Report observed timecodes, fixes, intentional holds and unresolved limitations. If playback, files or tools are unavailable, deliver what is feasible and distinguish a proposed plan from a rendered or verified cut.

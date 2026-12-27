@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 export * from "./motion";
+export * from "./actors";
 export type Shot = {
   id: string;
   frames: number;
@@ -23,6 +24,7 @@ export type SceneProps = {
     [key: string]: unknown;
   };
   brand: {
+    id: string;
     name: string;
     mascot: string;
     palette: { coat: string; from: string; to: string; accent: string };

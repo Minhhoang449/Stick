@@ -1,7 +1,7 @@
 {
   "channel": "k1",
   "topic": "Borrowed Light • What if you caught a falling star?",
-  "renderer": "skia-gl",
+  "renderer": "skia",
   "speech": false,
   "fps": 30,
   "tracks": [],

@@ -216,7 +216,7 @@ export async function direct(name, { only, redraw } = {}, call = ask) {
       "Use editorial notes as suggestions for visual rhythm. If the chapter has action markers, trigger the performance from props.events[id] in chapter-local frames. Animate the anticipation before the marker, impact on the marker, recovery after. Do not invent spoken timestamps.",
       "Write only complete original React TSX for this chapter. export default function Scene(props: SceneProps).",
       "Import type {SceneProps} from '../../engine/stage'. You may import react, remotion and helpers from '../../engine/stage'.",
-      "Use chapter-local frame and frameInShot, shot.id, progress, fps, brand.palette. Stage adds subtitles. Create your own characters, shapes, SVG filters, materials, transitions, camera, movement and art direction from scratch.",
+      "Use chapter-local frame and frameInShot, shot.id, progress, fps, brand.palette. Stage adds subtitles. Use Host, Figure, Face, grip, poses, ShotCamera, Light and FloorShadow from stage where useful. Invent topic-specific props, staging and actions. Custom designs are welcome. Move the actual camera around the action, not just the label. Let discoveries, reactions and silences determine cut times.",
       "1920x1080. Deterministic pure frame function. No external assets, scripts, network, audio, dynamic code, clock or browser APIs. No placeholder text. Cover every shot. Keep IDs unique.",
       "Similarity warnings are suggestions. Reimagine staging if it improves this scene, or retain a meaningful echo.",
     ].join(" ");
@@ -236,6 +236,10 @@ export async function direct(name, { only, redraw } = {}, call = ask) {
           .map(({ shot, scope }) => ({ shot, scope })),
         types: read(resolve("engine/stage.tsx")),
         helpers: read(resolve("engine/motion.ts")),
+        actors: read(resolve("engine/actors.tsx")),
+        figureAPI: read(resolve("engine/figure.tsx"))
+          .split("export type FigureProps =")[1]
+          .split("const limb")[0],
       },
       (s) => {
         syntax(s);

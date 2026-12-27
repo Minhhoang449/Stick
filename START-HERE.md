@@ -8,12 +8,14 @@
 
 Thay phần trong ngoặc vuông theo tập. Ví dụ “K2, bảy đêm trong nhà ga nổi chỉ còn một cục pin, khoảng 9 phút”. Những quyết định sáng tạo còn lại thuộc về đạo diễn.
 
+Để dựng phim, hãy đọc [Kỹ thuật tạo hình V4](docs/VISUALS.md), làm một đoạn có hành động trên timeline thật, xem lại hình rồi phát triển phần còn lại. [Noon Café](projects/noon-cafe) có 21 cảnh thay đổi cỡ hình trong một quán.
+
 ## Chọn đúng tài liệu
 
 1. Đọc [vai trò đạo diễn](skills/muse-longform/SKILL.md) và [cẩm nang](docs/DIRECTING.md). Chọn hồ sơ dựa vào brief.
 2. [K1 BentRule](channels/k1.json) · [K2 DayLog](channels/k2.json) · [K3 ParadoxLoop](channels/k3.json) · [K4 EraDay](channels/k4.json) · [K5 CaseTurn](channels/k5.json) · [K6 RuleList](channels/k6.json).
-3. [Thao tác và định dạng](docs/MUSE.md) · [nhịp phim, QA và GPU](docs/EDITING.md). Đọc mục tự viết cảnh khi chính MUSE đang làm việc trong repo. Việc thiết lập dịch vụ và giọng nói để sau.
-4. [Lighthouse](projects/lighthouse/film.json) minh họa React/Remotion. [Borrowed Light](projects/borrowed-light/film.json) minh họa phim GPU 3 phút. Chỉ tham khảo kỹ thuật, không dùng hai phim làm kịch bản mặc định.
+3. [Thao tác và định dạng](docs/MUSE.md) · [nhịp phim, QA và CPU](docs/EDITING.md). Đọc mục tự viết cảnh khi chính MUSE đang làm việc trong repo. Việc thiết lập dịch vụ và giọng nói để sau.
+4. [Lighthouse](projects/lighthouse/film.json) minh họa React/Remotion. [Borrowed Light](projects/borrowed-light/film.json) minh họa phim hoạt hình 3 phút. Chỉ tham khảo kỹ thuật, không dùng hai phim làm kịch bản mặc định.
 
 ## Khi có máy chạy mã
 
@@ -34,6 +36,6 @@ Với tập mới, thay mã mẫu và chủ đề trước khi chạy. Lệnh `n
 node muse/cli.mjs new floating-station k2 "Seven nights in a floating station" --seconds 540
 ```
 
-Sau khi có mã, chạy `check`, dựng nháp và làm vòng xem lại trong cẩm nang. Đối chiếu `out/<id>/<mode>/review.md` với chính video. Phim Skia cần `--gpu` ở mọi chế độ và Python theo [hướng dẫn GPU](docs/EDITING.md). Nếu chưa có máy dựng, giữ nguyên các tệp để bàn giao.
+Sau khi có mã, chạy `check`, dựng nháp và làm vòng xem lại trong cẩm nang. Đối chiếu `out/<id>/<mode>/review.md` với chính video. Phim Skia dùng Python theo [hướng dẫn CPU](docs/EDITING.md). Nếu chưa có máy dựng, giữ nguyên các tệp để bàn giao.
 
 Repo Long-form không mang theo môi trường Python, thư viện Node, tài khoản, bộ nhớ dự án khác hay giọng mẫu. Lịch sử so sánh giữa các tập sẽ tích lũy trên máy dựng khi xuất bản final. Giữ lại thư mục `.muse/memory/` riêng cho các lần sau.

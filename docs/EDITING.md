@@ -1,22 +1,27 @@
-# Dựng và kiểm tra phim dài • V2
+# Dựng và kiểm tra phim dài • V4
 
 Xem [cẩm nang đạo diễn, mục 6](DIRECTING.md) để phân tích và sửa bản dựng. Từ lần render mới, `out/<id>/<mode>/review.md` ghi thời gian toàn phim, mã cảnh, khoảng frame trong chương và tín hiệu cần xem lại. Chép quyết định vào nhật ký riêng vì bảng này được tạo lại sau mỗi lần dựng.
 
 Chạy từ thư mục gốc. Có thể dựng hoàn toàn ngoại tuyến. Việc nối tài khoản MUSE và thu giọng cho kênh được để riêng. Với tập thử, các mốc hành động được đặt tay theo hình và nhạc.
 
-## Dựng thử và xuất GPU
+## Dựng thử bằng CPU
 
-```powershell
-npm.cmd run check
-npm.cmd test
-node muse/cli.mjs check borrowed-light
-node muse/cli.mjs render borrowed-light --mode final --gpu
+Từ thư mục gốc, cài Node 22.12+, Python 3.10–3.12, FFmpeg 7+ có libx264 và ffprobe. Remotion dùng Chrome hoặc Chromium. Phim Skia dùng Python và FFmpeg trực tiếp.
+
+```sh
+npm ci
+npm run check
+npm test
+python -m pip install -r engine/requirements.txt
+node muse/cli.mjs check noon-cafe
+python projects/noon-cafe/foley.py
+node muse/cli.mjs render noon-cafe --mode draft
 ```
 
-Trước khi chạy trên máy mới, cài Node, Chrome, FFmpeg 7+ có h264_nvenc, driver NVIDIA, rồi chạy `npm.cmd ci`. Với phim Skia, tạo môi trường bằng `python -m venv .muse/cinema` và `.\.muse\cinema\Scripts\python.exe -m pip install -r engine/requirements.txt`. Có thể đặt MUSE_CINEMA_PYTHON trỏ đến Python khác đã cài các gói tương ứng.
+Chọn Python trong môi trường riêng bằng MUSE_CINEMA_PYTHON nếu cần. Script foley tạo hiệu ứng và ghi lại audio/tracks.json của riêng tập mẫu. Có thể bỏ qua khi thử hình. Renderer `skia` dùng art.py cục bộ đã kiểm tra. Renderer mặc định dùng các chương TSX. Cả hai xuất H.264 bằng CPU.
 
-- Phim React/Remotion dùng `--gpu` để xuất khung hình qua Chromium rồi mã hóa H.264 bằng NVENC. Khi bỏ cờ này Remotion dùng cách dựng chuẩn.
-- Phim `renderer: "skia-gl"` dùng module art.py cục bộ, Skia trên OpenGL, hậu kỳ shader và NVENC. Chỉ chạy art.py từ nguồn tin cậy. Render dừng nếu thiếu GPU phù hợp. Máy vẫn dùng CPU để điều phối, chuyển dữ liệu và trộn âm.
+Xem film.mp4, sheet.jpg, review.md, qa.json trong out/noon-cafe/draft. Dùng preview cho 720p, final cho 1080p. Cảnh báo bốn thời lượng bằng nhau hoặc độ tương đồng đường biên giữa hai hình là gợi ý để xem lại. Bộ đo lấy mẫu giữa cảnh ở 2 Hz, bỏ dải phụ đề và bỏ qua ảnh quá ít nét. Xem video để kiểm chứng từng quyết định thay đổi cỡ cảnh.
+
 - Mã của tập thử ở `projects/borrowed-light/`. Bản GitHub dựng được khi không có âm thanh. Xem mục âm thanh tùy chọn bên dưới. Bản xuất nằm ở `out/borrowed-light/final/`.
 - Dùng `--mode draft`, `--mode preview` hoặc `--mode final`. Đổi mã nguồn art.py sẽ làm mới mọi chương dùng chung mã đó. Khi chỉnh dữ liệu của riêng một chương, các chương còn lại dùng lại cache. Dùng `--force` nếu cập nhật driver hoặc thư viện.
 

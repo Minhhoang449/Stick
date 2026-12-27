@@ -12,3 +12,6 @@ projects/lighthouse/audio/
 *.part
 !projects/borrowed-light/
 projects/borrowed-light/audio/
+
+!projects/noon-cafe/
+projects/noon-cafe/audio/

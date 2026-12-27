@@ -129,3 +129,28 @@ test("detect a low contrast hold but respect intentional pauses", () => {
   plan.shots[0].holdReason = "Blackout";
   assert.equal(visualCheck(data, plan).flags.length, 0);
 });
+
+test("cafe regression: detect equal cuts and matching layouts despite changing labels", () => {
+  const shots = Array.from({ length: 12 }, (_, i) => ({
+    id: "s" + i,
+    frames: 150,
+    idea: "cake",
+    camera: i % 2 ? "wide" : "close",
+  }));
+  const plan = timeline({
+    channel: "k1",
+    topic: "cafe",
+    fps: 30,
+    chapters: [{ id: "room", title: "Room", shots }],
+  });
+  assert.equal(
+    editorial(plan).issue.filter((s) => s.detail.includes("equal durations"))
+      .length,
+    1,
+  );
+  const pixels = Buffer.alloc(120 * 64 * 36);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = i % 8 < 4 ? 20 : 200;
+  assert.equal(visualCheck(pixels, plan).layouts.length, 11);
+  plan.shots[1].callback = "Conscious return";
+  assert.equal(visualCheck(pixels, plan).layouts.length, 10);
+});

@@ -1,5 +1,4 @@
 skia-python==144.1
-moderngl==5.13.0
 numpy==2.2.6
 scipy==1.15.3
 pillow==12.3.0

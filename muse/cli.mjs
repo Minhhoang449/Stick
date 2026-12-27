@@ -11,7 +11,7 @@ const options = Object.fromEntries(
     (k) => [k, { type: "string" }],
   ),
 );
-for (const key of ["reviewed", "replace", "force", "record", "gpu"])
+for (const key of ["reviewed", "replace", "force", "record"])
   options[key] = { type: "boolean" };
 const {
   values: v,
@@ -64,7 +64,7 @@ try {
       break;
     default:
       console.log(
-        'npm run muse -- channels | new ID k1 "Topic" [--seconds 720] | direct ID | accept ID --reviewed | voice ID CHAPTER FILE [TRANSCRIPT] | tts ID CHAPTER VOICE_ID | conform ID CHAPTER TRANSCRIPT [--lead 0] | check ID | render ID --mode draft|preview|final [--gpu]',
+        'npm run muse -- channels | new ID k1 "Topic" [--seconds 720] | direct ID | accept ID --reviewed | voice ID CHAPTER FILE [TRANSCRIPT] | tts ID CHAPTER VOICE_ID | conform ID CHAPTER TRANSCRIPT [--lead 0] | check ID | render ID --mode draft|preview|final',
       );
       if (cmd) process.exitCode = 1;
   }

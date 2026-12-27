@@ -1,7 +1,7 @@
 import { editorial, visualCheck } from "./edit.mjs";
 import { reviewMap } from "./review.mjs";
-import { nativeDraw, encodeSequence } from "./gpu.mjs";
-import { renderFrames } from "@remotion/renderer";
+import { nativeDraw } from "./raster.mjs";
+
 import os from "node:os";
 import path from "node:path";
 import fs from "node:fs";
@@ -38,7 +38,7 @@ export function inspect(name) {
   const profile = brand(plan.doc.channel),
     sources = {};
   for (const c of plan.doc.chapters) {
-    if (plan.doc.renderer === "skia-gl") {
+    if (["skia", "skia-gl"].includes(plan.doc.renderer)) {
       sources[c.id] = read(path.join(dir, "art.py")) + "\n# " + c.id;
       continue;
     }
@@ -111,7 +111,7 @@ function makeEntry(name, jobs) {
     imports.join("\n") + "\nregisterRoot(()=> <>" + comps.join("\n") + "</>)"
   );
 }
-async function draw(name, jobs, mode, work, concurrency, gpu) {
+async function draw(name, jobs, mode, work, concurrency) {
   const entryPoint = path.join(work, "entry.tsx");
   save(entryPoint, makeEntry(name, jobs));
   const serveUrl = await bundle({
@@ -136,37 +136,18 @@ async function draw(name, jobs, mode, work, concurrency, gpu) {
         (c) => c.id === "Film-" + data.chapter.id,
       );
       const temp = path.join(work, "current.mp4");
-      if (gpu) {
-        const outputDir = path.join(work, "seq-" + data.chapter.id);
-        fs.mkdirSync(outputDir);
-        await renderFrames({
-          ...opts,
-          composition,
-          serveUrl,
-          outputDir,
-          inputProps: {},
-          muted: true,
-          imageFormat: "jpeg",
-          jpegQuality: 96,
-          scale: widths[mode] / 1920,
-          concurrency,
-          onStart: () => {},
-          onFrameUpdate: () => {},
-        });
-        encodeSequence(outputDir, data.fps, temp);
-      } else
-        await renderMedia({
-          ...opts,
-          composition,
-          serveUrl,
-          codec: "h264",
-          muted: true,
-          scale: widths[mode] / 1920,
-          outputLocation: temp,
-          concurrency,
-          crf: mode === "final" ? 17 : 23,
-          overwrite: true,
-        });
+      await renderMedia({
+        ...opts,
+        composition,
+        serveUrl,
+        codec: "h264",
+        muted: true,
+        scale: widths[mode] / 1920,
+        outputLocation: temp,
+        concurrency,
+        crf: mode === "final" ? 17 : 23,
+        overwrite: true,
+      });
       if (!valid(temp, data.chapter.frames, widths[mode], data.fps))
         throw Error("Bad chapter " + data.chapter.id);
       fs.renameSync(temp, file);
@@ -259,7 +240,7 @@ function runWithLog(file) {
 }
 export async function render(
   name,
-  { mode = "draft", jobs, force = false, record = false, gpu = false } = {},
+  { mode = "draft", jobs, force = false, record = false } = {},
 ) {
   if (!Object.hasOwn(widths, mode))
     throw Error("Expected draft, preview or final");
@@ -277,20 +258,27 @@ export async function render(
   if (!Number.isInteger(concurrency) || concurrency < 1)
     throw Error("Invalid jobs");
   const { dir, plan, profile, sources } = inspect(name);
-  const native = plan.doc.renderer === "skia-gl";
-  if (native && !gpu) throw Error("Native film requires --gpu");
+  const native = ["skia", "skia-gl"].includes(plan.doc.renderer);
+
   const out = resolve("out", name, mode),
     cache = resolve(".muse", "cache", name),
     work = resolve(".muse", randomUUID());
   for (const d of [cache, work, out]) fs.mkdirSync(d, { recursive: true });
   const engine = hash(
-    ["engine/stage.tsx", "engine/motion.ts", "package-lock.json"]
+    [
+      "engine/stage.tsx",
+      "engine/actors.tsx",
+      "engine/figure.tsx",
+      "engine/studio.py",
+      "engine/motion.ts",
+      "package-lock.json",
+    ]
       .map((f) => read(resolve(f)))
       .concat(
         makeEntry.toString(),
         draw.toString(),
-        gpu,
-        read(resolve("muse/gpu.mjs")),
+
+        read(resolve("muse/raster.mjs")),
         native ? read(resolve("engine/native.py")) : "",
       ),
   );
@@ -324,7 +312,7 @@ export async function render(
         if (!valid(j.file, j.data.chapter.frames, widths[mode], j.data.fps))
           throw Error("Invalid native chapter");
     } else if (pending.length)
-      await draw(name, pending, mode, work, concurrency, gpu);
+      await draw(name, pending, mode, work, concurrency);
     const list = path.join(work, "concat.txt"),
       picture = path.join(work, "picture.mp4"),
       temp = path.join(work, "mixed.mp4");

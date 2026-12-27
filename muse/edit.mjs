@@ -161,6 +161,16 @@ export function editorial(plan) {
       }
     }
     if (s.holdReason) continue;
+    const run = shots.slice(Math.max(0, i - 3), i + 1);
+    if (
+      run.length === 4 &&
+      run.every((v) => v.frames === s.frames && !v.holdReason) &&
+      (i === 3 || shots[i - 4].frames !== s.frames || shots[i - 4].holdReason)
+    )
+      add(
+        s,
+        "Four equal durations. Check the timing against the action, or keep the deliberate rhythm.",
+      );
     const recent = shots.slice(Math.max(i - 3, 0), i + 1);
     if (
       recent.length === 4 &&
@@ -236,6 +246,44 @@ export function visualCheck(buf, plan) {
       d / pixels,
     ]);
   }
+  // Compare actual mid-shot edge maps, excluding the caption strip.
+  const layouts = [];
+  const edges = (shots) => {
+    const k = Math.floor(((shots.start + shots.frames / 2) * 2) / plan.doc.fps);
+    if (k >= size || shots.frames < plan.doc.fps / 2) return null;
+    const data = buf.subarray(k * pixels, (k + 1) * pixels);
+    const result = new Set();
+    for (let j = 0; j < 64 * 30; j++) {
+      if (
+        j % 64 !== 63 &&
+        Math.max(
+          Math.abs(data[j] - data[j + 1]),
+          Math.abs(data[j] - data[j + 64]),
+        ) > 25
+      )
+        result.add(j);
+    }
+    return result.size >= 42 ? result : null;
+  };
+  const maps = plan.shots.map(edges);
+  for (let i = 1; i < maps.length; i++) {
+    const current = maps[i],
+      last = maps[i - 1];
+    if (!current || !last) continue;
+    let overlap = 0;
+    for (const j of current) if (last.has(j)) overlap++;
+    const similarity = (2 * overlap) / (current.size + last.size);
+    const shot = plan.shots[i];
+    if (similarity >= 0.72 && !shot.callback && !shot.holdReason)
+      layouts.push({
+        shot: shot.chapter + "/" + shot.id,
+        similarity: +similarity.toFixed(3),
+        detail:
+          shot.camera !== plan.shots[i - 1].camera
+            ? "Camera label changed but rendered edges remain similar. Inspect framing."
+            : "Similar rendered composition. Check whether the return adds meaning.",
+      });
+  }
   const flags = [];
   const shots = plan.shots.map((s) => {
     const a = Math.ceil((s.start * 2) / plan.doc.fps),
@@ -263,5 +311,5 @@ export function visualCheck(buf, plan) {
       flags.push(item);
     return item;
   });
-  return { samples: size, rate: 2, shots, flags };
+  return { samples: size, rate: 2, shots, flags, layouts };
 }
