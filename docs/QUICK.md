@@ -1,5 +1,7 @@
 # MUSE • Làm một tập bằng từng việc nhỏ
 
+Xem [phim mẫu chính](../outputs/Borrowed-Light-720p.mp4) và dùng [quy trình V5.1](V51.md) để duyệt từng bước.
+
 Mỗi lượt chỉ cần mở hồ sơ đúng kênh, brief và tệp của chương đang làm. Sau mỗi lượt, ghi vào `projects/<id>/NEXT.md` tên cảnh vừa sửa, điều đã thấy và việc tiếp theo. Khi mất ngữ cảnh, đọc tệp đó rồi chạy `node muse/cli.mjs next <id>`. Thay <id> bằng tên dự án thật.
 
 ## 1 · Khởi tạo một lần
@@ -12,11 +14,11 @@ node muse/cli.mjs begin kettle k1 "What if a kettle could borrow a minute?" --se
 node muse/cli.mjs next kettle
 ```
 
-Thay kettle, k1, câu hỏi và số giây. Nếu đã có thư mục tập, mở lại nó. Lệnh begin tạo brief.json, NEXT.md, film.json và opening.tsx. Mẫu thử có 4 giây, hai góc máy, một vật bằng kim loại. 180 giây là mục tiêu của toàn tập trong brief. Khi tiếp tục một phim tự viết sẵn, dùng check và render trực tiếp.
+Thay kettle, k1, câu hỏi và số giây. Nếu đã có thư mục tập, mở lại nó. Lệnh begin tạo brief.json, direction.json, NEXT.md, film.json và opening.tsx. Mẫu thử có 4 giây, hai góc máy, một vật bằng kim loại. 180 giây là mục tiêu của toàn tập trong brief. Khi tiếp tục một phim tự viết sẵn, dùng check và render trực tiếp.
 
 ## 2 · Chọn chuyện trước khi vẽ
 
-Đọc brief.json, NEXT.md và channels/k1.json tương ứng. Viết ngắn trong NEXT.md về nhân vật muốn gì, vật gì thay đổi ngay trước mắt, lựa chọn khó nhất và hình ảnh cuối. Thêm nguồn kiểm chứng cho sự kiện có thật. Nếu thông tin còn thiếu, ghi rõ phần cần kiểm chứng. Để người xem hiểu ngay cả khi tắt tiếng. Chọn thứ tự, số chương và phong cách theo đề tài.
+Đọc brief.json, NEXT.md và channels/k1.json tương ứng. Điền premise, setting, prop, action và ending trong direction.json. Viết ngắn trong NEXT.md về nhân vật muốn gì, vật gì thay đổi ngay trước mắt, lựa chọn khó nhất và hình ảnh cuối. Thêm nguồn kiểm chứng cho sự kiện có thật. Nếu thông tin còn thiếu, ghi rõ phần cần kiểm chứng. Để người xem hiểu ngay cả khi tắt tiếng. Chọn thứ tự, số chương và phong cách theo đề tài.
 
 Ví dụ với ấm nước, thử mở bằng cảnh hơi nước chảy ngược vào vòi trong lúc kim đồng hồ nhảy mất một phút. Cảnh kế nhìn thấy cô con gái trễ xe. Về sau, cô phải quyết định có dùng phút cuối để pha trà cho mẹ. Hãy sáng tác tình huống riêng cho đề tài người dùng giao.
 
@@ -56,7 +58,7 @@ node muse/cli.mjs render kettle --mode draft --jobs 2
 node muse/cli.mjs next kettle
 ```
 
-Mở out/kettle/draft/film.mp4, sheet.jpg và review.md. So với [khung mẫu](frames/borrowed-light.jpg). Khi xem nhỏ còn nhận ra hướng mắt và điểm chạm không? Ánh sáng phát ra từ đâu? Tiền cảnh có che hành động? Đổi một chi tiết có thể kiểm tra, chạy lại đúng lệnh draft và xem cả điểm nối. Nếu chỉ có quyền đọc mã, báo phần cần chạy trên máy dựng.
+Mở out/kettle/draft/film.mp4, sheet.jpg và review.md. So với [phim mẫu](../outputs/Borrowed-Light-720p.mp4). Khi xem nhỏ còn nhận ra hướng mắt và điểm chạm không? Ánh sáng phát ra từ đâu? Tiền cảnh có che hành động? Đổi một chi tiết có thể kiểm tra, chạy lại đúng lệnh draft và xem cả điểm nối. Nếu chỉ có quyền đọc mã, báo phần cần chạy trên máy dựng.
 
 | Dấu hiệu | Việc tiếp theo |
 |---|---|

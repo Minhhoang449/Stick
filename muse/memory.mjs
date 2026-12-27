@@ -40,7 +40,7 @@ export function fingerprint(buf) {
 }
 // A flat sum of hundreds of eq() terms exceeds FFmpeg's expression recursion limit.
 // Split on frame number so only one path is evaluated per frame.
-function selectTree(indices) {
+export function selectTree(indices) {
   if (indices.length === 1) return "eq(n\\," + indices[0] + ")";
   const m = Math.floor(indices.length / 2);
   return (

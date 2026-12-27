@@ -16,5 +16,9 @@
     "speed": 1,
     "tone": "Tense but clear on dates and resources. Self-talk, family or a distant radio voice."
   },
-  "lens": "Show time and scarce resources through wear, repairs, light, shifting habits and choices. Track what has been used."
+  "lens": "Show time and scarce resources through wear, repairs, light, shifting habits and choices. Track what has been used.",
+  "continuity": {
+    "outfit": "orange hoodie",
+    "prop": "flashlight"
+  }
 }

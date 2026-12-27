@@ -10,7 +10,7 @@
     "muse": "node muse/cli.mjs",
     "test": "node --test tests/*.test.mjs",
     "check": "tsc --noEmit",
-    "demo": "node muse/cli.mjs render lighthouse --mode draft"
+    "demo": "node muse/cli.mjs render borrowed-light --mode draft"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.534",

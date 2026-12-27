@@ -211,10 +211,37 @@ export function editorial(plan) {
       energySwing: +swing.toFixed(2),
     });
   }
+  const chapters = Array.from(new Set(shots.map((s) => s.chapter)), (id) => {
+    const group = shots.filter((s) => s.chapter === id);
+    const first = group[0],
+      last = group.at(-1);
+    const energies = group.map((s) => s.energy).filter(Number.isFinite);
+    const turns = group.filter((s) => s.beat || s.opens || s.closes);
+    const entry = first.start / fps,
+      exit = (last.start + last.frames) / fps;
+    if (exit - entry >= 30 && !turns.length && !group.some((s) => s.holdReason))
+      add(
+        first,
+        "Check what changes in this chapter and how it leads to the next one.",
+      );
+    return {
+      id,
+      entry,
+      exit,
+      turns: turns.map((s) => ({
+        at: s.start / fps,
+        beat: s.beat ?? s.opens ?? s.closes,
+      })),
+      energy: energies.length
+        ? [energies[0], Math.max(...energies), energies.at(-1)]
+        : null,
+    };
+  });
   return {
+    chapters,
     hookChecks,
-    peakAt: peak?.start / fps || null,
-    releaseAt: relief?.start / fps || null,
+    peakAt: peak ? peak.start / fps : null,
+    releaseAt: relief ? relief.start / fps : null,
     resolutions,
     windows,
     issue,

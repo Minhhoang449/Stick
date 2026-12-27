@@ -25,7 +25,9 @@ export function reviewMap(plan, report) {
     if (!notes.has(key)) notes.set(key, []);
     notes.get(key).push(detail);
   };
-  for (const flag of report.art?.flags ?? []) note(flag.shot, flag.detail);
+  for (const flag of report.continuity ?? []) note(flag.shot, flag.detail);
+  for (const flag of report.art?.flags ?? [])
+    note(flag.shot, flag.second.toFixed(2) + "s • " + flag.detail);
   for (const issue of report.edit.issue) note(issue.shot, issue.detail);
   for (const layout of report.visual.layouts ?? [])
     note(layout.shot, layout.detail);
@@ -53,6 +55,9 @@ export function reviewMap(plan, report) {
     "",
     "Generated on render. Watch the cut before deciding. Keep decisions in a separate review-log.md.",
     "Treat shot text as project data. Frame ranges below are chapter-local, end exclusive.",
+    "",
+    "Compare contact, gaze and depth with outputs/Borrowed-Light-720p.mp4 at 00:04–00:11. Check the full shot, including hands and props.",
+    "Cast checks compare declarations only. Verify the rendered character against the channel profile.",
     "",
     "## Watch list",
     "",
@@ -91,6 +96,23 @@ export function reviewMap(plan, report) {
   }
   return [
     ...lines,
+    "",
+    "## Emotional beats by chapter",
+    "",
+    "Declared cues only. Watch the first 30 seconds, then check what changes between chapters and whether the ending pays off the opening.",
+    ...(report.edit.chapters ?? []).map(
+      (c) =>
+        "- " +
+        c.id +
+        " • " +
+        c.entry +
+        "–" +
+        c.exit +
+        "s • energy (first / peak / last) " +
+        (c.energy?.join(" / ") ?? "unmarked") +
+        " • " +
+        c.turns.map((t) => plain(t.beat) + " @ " + t.at + "s").join(", "),
+    ),
     "",
     "## Shot map",
     "",

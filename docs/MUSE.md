@@ -4,7 +4,7 @@
 
 Khi giao cả thư mục cho MUSE, dùng mục **Tự viết cảnh theo topic** bên dưới. Mở thư mục chứa `package.json` trên máy hiện tại. Các lệnh chạy từ thư mục gốc. Quy trình này chưa cần giọng đọc hay kết nối dịch vụ.
 
-Sau khi clone repo, đọc [hướng dẫn bắt đầu](../START-HERE.md).
+Mở [phim mẫu](../outputs/Borrowed-Light-720p.mp4) và [quy trình V5.1](V51.md). Sau khi clone repo, đọc [hướng dẫn bắt đầu](../START-HERE.md).
 
 ## Chạy thử cục bộ
 
@@ -15,10 +15,11 @@ npm.cmd run muse -- channels
 npm.cmd run check
 npm.cmd test
 node tests/long-smoke.mjs
+python -m pip install -r engine/requirements.txt
 npm.cmd run demo
 ```
 
-Bản thử K6 gồm hai chương dài tổng cộng 8 giây. Dùng npm run demo để thử bản hình 640×360.
+Lệnh demo dựng lại phần hình Borrowed Light bằng CPU ở 640×360. Cài thư viện Skia trước theo [EDITING](EDITING.md). Nếu chỉ cần xem mẫu, mở [bản 720p](../outputs/Borrowed-Light-720p.mp4).
 
 ## Chọn kênh
 
@@ -35,7 +36,7 @@ Hồ sơ `channels/k1.json` đến `k6.json` dùng tiếng Anh Mỹ, tổng hợ
 
 ## Tự viết cảnh theo topic
 
-Có thể dùng hoàn toàn ngoại tuyến. Tham khảo `projects/lighthouse`, tạo `projects/<id>/film.json` và tệp `<chapter-id>.tsx` cho từng chương. Mỗi tệp xuất mặc định một React component nhận `SceneProps` từ `../../engine/stage`. SVG, CSS, cách diễn, màu, đạo cụ và biểu cảm do tác giả chọn. Không dùng số ngẫu nhiên thay đổi theo lần chạy. Giữ mã cảnh độc lập để cache từng chương hoạt động đúng. Khi sửa helper bên ngoài hai tệp engine được theo dõi, dùng `--force`.
+Có thể dùng hoàn toàn ngoại tuyến. Tham khảo mỹ thuật trong `projects/borrowed-light` và kỹ thuật TSX trong `projects/light-studies`, tạo `projects/<id>/film.json` và tệp `<chapter-id>.tsx` cho từng chương. Mỗi tệp xuất mặc định một React component nhận `SceneProps` từ `../../engine/stage`. SVG, CSS, cách diễn, màu, đạo cụ và biểu cảm do tác giả chọn. Không dùng số ngẫu nhiên thay đổi theo lần chạy. Giữ mã cảnh độc lập để cache từng chương hoạt động đúng. Khi sửa helper bên ngoài thư mục dự án, assets, channels và engine, dùng `--force`.
 
 ```json
 {

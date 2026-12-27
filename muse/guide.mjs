@@ -1,3 +1,9 @@
+import {
+  fingerprints,
+  directionFor,
+  delivery,
+  reference,
+} from "./preflight.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import {
@@ -57,6 +63,8 @@ export function begin(name, channel, topic, options) {
   const brief = json(path.join(dir, "brief.json"));
   const profile = brand(channel);
   const [direction, weather, mood, pose] = cues[channel];
+  save(path.join(dir, "brief.json"), { ...brief, workflow: "5.1" });
+  save(path.join(dir, "direction.json"), directionFor(profile, topic));
   const actor = [610, 937, 1.62];
   const shots = [
     {
@@ -109,6 +117,13 @@ export function begin(name, channel, topic, options) {
       profile.lens,
       direction,
       profile.mascot,
+      "Reference film: " +
+        reference +
+        " • Watch 0–11s and 2:23–2:40. Study cause, contact, light and reaction. Invent the rest.",
+      "Read docs/V51.md one step at a time. Fill direction.json before staging. Topic: " +
+        JSON.stringify(topic),
+      "Write premise, setting, prop, action and ending. Try a second idea. Keep the one that depends on this topic. Record the reason in your own words.",
+      "Use shot.cast for visible changes, changeReason for intentional ones. Custom designs and new characters are welcome.",
       "1. Write one sentence describing the visible change and who must act. For factual claims add sources to brief.json.",
       "2. Edit film.json and opening.tsx. Replace the practice shape and location. See docs/QUICK.md for exact fields.",
       "3. Run node muse/cli.mjs check " +
@@ -128,23 +143,6 @@ export function begin(name, channel, topic, options) {
   return nextStep(name);
 }
 
-export function guideNotes(plan) {
-  const notes = [];
-  if (plan.doc.practice)
-    notes.push(
-      "Practice scene. Read NEXT.md. Replace its prop, action and location before delivery.",
-    );
-  for (const shot of plan.shots) {
-    const id = shot.chapter + "/" + shot.id;
-    if (shot.path === practicePath)
-      notes.push(
-        id +
-          " still uses the practice shape. Edit path in film.json or replace PROP in the TSX and remove the unused path.",
-      );
-  }
-  return notes;
-}
-
 export function nextStep(name) {
   const dir = project(name);
   const briefFile = path.join(dir, "brief.json");
@@ -154,7 +152,11 @@ export function nextStep(name) {
     return "Use begin to create a new project or check the project ID.";
   if (!fs.existsSync(filmFile))
     return "Read brief.json and create film.json in " + dir;
-  const plan = timeline(json(filmFile));
+  const doc = json(filmFile);
+  const audio = path.join(dir, "audio/tracks.json");
+  if (fs.existsSync(audio))
+    doc.tracks = [...(doc.tracks ?? []), ...json(audio)];
+  const plan = timeline(doc);
   const native = ["skia", "skia-gl"].includes(plan.doc.renderer);
   const files = plan.doc.chapters.map((c) =>
     path.join(dir, native ? "art.py" : c.id + ".tsx"),
@@ -165,43 +167,82 @@ export function nextStep(name) {
     `${plan.frames / plan.doc.fps}s on the timeline` +
       (brief.seconds ? ` / ${brief.seconds}s requested.` : "."),
   ];
-  lines.push(...guideNotes(plan).slice(0, 4));
+  const card = path.join(dir, "direction.json");
+  if (fs.existsSync(card)) {
+    const d = json(card);
+    const prompts = {
+      premise: cues[plan.doc.channel][0],
+      setting:
+        "Where can viewers see that cause and its consequence in the same space?",
+      prop: "Which object, trace or absence makes the change visible?",
+      action:
+        "Describe the visible before, contact or turning point, and reaction.",
+      ending: "Which image changes the meaning of the opening?",
+    };
+    const field = Object.keys(prompts).find(
+      (k) => typeof d[k] !== "string" || !d[k].trim(),
+    );
+    if (field)
+      lines.push(
+        "Next • direction.json → " +
+          field +
+          " for " +
+          JSON.stringify(plan.doc.topic) +
+          " • " +
+          prompts[field],
+      );
+    else if (plan.doc.practice)
+      lines.push(
+        "Stage " +
+          JSON.stringify(d.action) +
+          " in " +
+          JSON.stringify(d.setting) +
+          " using " +
+          JSON.stringify(d.prop) +
+          ". See docs/V51.md step 3.",
+      );
+  }
   const out = resolve("out", name, "draft");
   const report = path.join(out, "qa.json");
-  const latest = Math.max(
-    ...[
-      filmFile,
-      ...files,
-      resolve("channels", plan.doc.channel + ".json"),
-      path.join(dir, "audio/tracks.json"),
-      ...plan.tracks.map((t) => path.join(dir, t.file)),
-    ]
-      .filter((f) => fs.existsSync(f))
-      .map((f) => fs.statSync(f).mtimeMs),
+  const sources = Object.fromEntries(
+    plan.doc.chapters.map((c, i) => [c.id, read(files[i])]),
   );
+  const pending = delivery(dir, plan, sources);
+  lines.push(...pending.slice(0, 3));
+  if (pending.length > 3)
+    lines.push("See all remaining items with node muse/cli.mjs check " + name);
+  const revision = fingerprints(dir, plan).revision;
   if (
     !fs.existsSync(report) ||
     !fs.existsSync(path.join(out, "film.mp4")) ||
-    fs.statSync(report).mtimeMs < latest
+    json(report).revision !== revision
   ) {
     lines.push(`Run node muse/cli.mjs render ${name} --mode draft`);
   } else {
     const qa = json(report);
     lines.push("Watch out/" + name + "/draft/film.mp4 and inspect review.md.");
     const notes = [
+      ...(qa.continuity ?? []),
+      ...qa.edit.issue,
       ...(qa.art?.flags ?? []),
       ...(qa.visual?.flags ?? []).map((v) => ({
         shot: v.chapter + "/" + v.shot,
         detail: "Inspect light, contrast and motion at " + v.at + "s.",
       })),
-      ...qa.edit.issue,
       ...(qa.visual.layouts ?? []),
     ];
     for (const item of notes.slice(0, 3))
       lines.push(item.shot + " • " + item.detail);
-    if (!plan.doc.practice && plan.frames < brief.seconds * plan.doc.fps * 0.85)
+    if (notes.length)
       lines.push(
-        "Extend the next meaningful action or confirm the shorter cut fits the story.",
+        "Inspect the cut with node muse/cli.mjs watch " +
+          name +
+          " " +
+          notes[0].shot,
+      );
+    if (!pending.length)
+      lines.push(
+        "After viewing, log the result and check both joins. Render final only when satisfied.",
       );
   }
   return lines.join("\n");

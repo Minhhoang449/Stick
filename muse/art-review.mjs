@@ -1,3 +1,5 @@
+import { selectTree } from "./memory.mjs";
+import { reference } from "./preflight.mjs";
 import { ff, resolve } from "./core.mjs";
 // Compare spatial separation and edge density, leaving palette and mood to the director.
 const width = 96,
@@ -38,74 +40,127 @@ export function measureArt(frame) {
   };
 }
 
-export function artReview(file, plan) {
-  const reference = ff(
-    [
-      "-i",
-      resolve("docs/frames/borrowed-light.jpg"),
-      "-vf",
-      "scale=192:162:flags=area,format=gray",
-      "-frames:v",
-      "1",
-      "-f",
-      "rawvideo",
-      "pipe:1",
-    ],
-    true,
-  );
-  const refs = Array.from({ length: 6 }, (_, i) => {
-    const pixels = Buffer.alloc(size);
-    for (let y = 0; y < height; y++) {
-      const offset = (Math.floor(i / 2) * height + y) * 192 + (i % 2) * width;
-      reference.copy(pixels, y * width, offset, offset + width);
+const filter = "scale=96:54:flags=area,format=gray";
+export function sampleFrames(s) {
+  return [
+    ...new Set(
+      [0.1, 0.5, 0.9].map(
+        (t) => s.start + Math.floor((s.frames - 1) * t + 0.5),
+      ),
+    ),
+  ];
+}
+function delta(a, b, outer = false) {
+  let sum = 0,
+    count = 0;
+  for (let y = 5; y < 44; y++)
+    for (let x = 0; x < width; x++) {
+      if (outer && x >= 19 && x < 77 && y > 12) continue;
+      const k = y * width + x;
+      sum += Math.abs(a[k] - b[k]);
+      count++;
     }
-    return measureArt(pixels);
-  });
-  const minSeparation = Math.min(...refs.map((r) => r.separation));
-  const maxEdges = Math.max(...refs.map((r) => r.edges));
+  return +(sum / count).toFixed(2);
+}
+export function analyzeShot(s, pics, fps, minSeparation, maxEdges) {
+  const shot = s.chapter + "/" + s.id;
+  const frames = sampleFrames(s);
+  const samples = pics.map((p, i) => ({
+    frame: frames[i],
+    second: frames[i] / fps,
+    ...measureArt(p),
+  }));
   const flags = [];
-  const samples = ff(
-    [
-      "-i",
-      file,
-      "-vf",
-      "fps=2,scale=96:54:flags=area,format=gray",
-      "-f",
-      "rawvideo",
-      "pipe:1",
-    ],
-    true,
-  );
-  const shots = plan.shots.map((s) => {
-    const id = s.chapter + "/" + s.id;
-    const index = Math.floor((2 * (s.start + s.frames / 2)) / plan.doc.fps);
-    const time = (index + 0.5) / 2;
+  const warn = (detail, at = samples[0]) =>
+    flags.push({ shot, second: at.second, detail });
+  const changes = pics.slice(1).map((p, i) => delta(pics[i], p));
+  const borderChanges = pics.slice(1).map((p, i) => delta(pics[i], p, true));
+  if (!s.holdReason) {
+    const soft = samples.find((m) => m.separation < minSeparation * 0.55);
+    const dense = samples.find((m) => m.edges > maxEdges * 1.55);
+    if (soft)
+      warn(
+        "Low local contrast variation. Check subject separation or preserve deliberate softness.",
+        soft,
+      );
+    if (dense)
+      warn(
+        "Dense edges. Check if the background competes with the action.",
+        dense,
+      );
+    if (changes.length && Math.max(...changes) < 0.65 && s.frames >= fps)
+      warn(
+        "Almost static at sampled times. Check pose changes and contact, or explain a hold.",
+      );
     if (
-      index * size + size > samples.length ||
-      time * plan.doc.fps < s.start ||
-      time * plan.doc.fps >= s.start + s.frames
+      borderChanges.length &&
+      Math.max(...borderChanges) < 1 &&
+      /\b(pan|push|tilt|roll|tracking|zoom|dolly)\b/i.test(s.camera)
     )
-      return { shot: id, sampled: false };
-    const metrics = measureArt(
-      samples.subarray(index * size, (index + 1) * size),
+      warn(
+        "Little change around the frame edges. Check camera movement against fixed landmarks.",
+      );
+  }
+  return { shot, sampled: true, samples, changes, borderChanges, flags };
+}
+export function artReview(file, plan) {
+  const refs = [2, 6, 10, 12, 145, 155].map((second) => ({
+    second,
+    ...measureArt(
+      ff(
+        [
+          "-ss",
+          String(second),
+          "-i",
+          resolve(reference),
+          "-vf",
+          filter,
+          "-frames:v",
+          "1",
+          "-f",
+          "rawvideo",
+          "pipe:1",
+        ],
+        true,
+      ),
+    ),
+  }));
+  const min = Math.min(...refs.map((r) => r.separation)),
+    max = Math.max(...refs.map((r) => r.edges));
+  const flags = [],
+    shots = [];
+  // Use actual frame numbers so even a one-frame insert stays inside its own cut.
+  for (let i = 0; i < plan.shots.length; i += 500) {
+    const group = plan.shots.slice(i, i + 500);
+    const indices = group.flatMap(sampleFrames);
+    const select = selectTree(indices);
+    const raw = ff(
+      [
+        "-i",
+        file,
+        "-vf",
+        "select=" + select + "," + filter,
+        "-fps_mode",
+        "passthrough",
+        "-f",
+        "rawvideo",
+        "pipe:1",
+      ],
+      true,
     );
-    if (!s.holdReason) {
-      if (metrics.separation < minSeparation * 0.55)
-        flags.push({
-          shot: id,
-          second: time,
-          detail:
-            "Low local contrast variation. Check subject separation or preserve deliberate softness.",
-        });
-      if (metrics.edges > maxEdges * 1.55)
-        flags.push({
-          shot: id,
-          second: time,
-          detail:
-            "Dense edges. Check if the background competes with the action.",
-        });
+    if (raw.length !== indices.length * size)
+      throw Error("Incomplete frame review");
+    let offset = 0;
+    for (const s of group) {
+      const pics = sampleFrames(s).map(() => {
+        const start = offset;
+        offset += size;
+        return raw.subarray(start, offset);
+      });
+      const result = analyzeShot(s, pics, plan.doc.fps, min, max);
+      flags.push(...result.flags);
+      shots.push(result);
     }
-    return { shot: id, second: time, sampled: true, ...metrics };
-  });
-  return { reference: "docs/frames/borrowed-light.jpg", refs, shots, flags };
+  }
+  return { reference, refs, shots, flags };
 }

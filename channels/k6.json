@@ -16,5 +16,9 @@
     "speed": 1,
     "tone": "Low measured unease. Manager, coworker, radio or unseen visitor."
   },
-  "lens": "Second person, PG-13 suspense through implication. Invent a new location and its rules per episode. Let rules live on props in the scene."
+  "lens": "Second person, PG-13 suspense through implication. Invent a new location and its rules per episode. Let rules live on props in the scene.",
+  "continuity": {
+    "outfit": "slate jacket",
+    "prop": "rules"
+  }
 }

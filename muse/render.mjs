@@ -1,4 +1,4 @@
-import { guideNotes } from "./guide.mjs";
+import { typecheck, fingerprints, continuity, delivery } from "./preflight.mjs";
 import { artReview } from "./art-review.mjs";
 import { editorial, visualCheck } from "./edit.mjs";
 import { reviewMap } from "./review.mjs";
@@ -49,7 +49,17 @@ export function inspect(name) {
   }
   for (const t of plan.tracks)
     if (!fs.existsSync(local(dir, t.file))) throw Error("Missing " + t.file);
-  return { dir, plan, profile, sources };
+  typecheck(dir, plan);
+  const file = path.join(dir, "direction.json");
+  const checks = continuity(plan, fs.existsSync(file) ? json(file) : {});
+  return {
+    dir,
+    plan,
+    profile,
+    sources,
+    checks,
+    pendingWork: delivery(dir, plan, sources),
+  };
 }
 function dataFor(doc, chapter, profile) {
   const { tracks, cues, shots, ...meta } = chapter;
@@ -259,9 +269,13 @@ export async function render(
   );
   if (!Number.isInteger(concurrency) || concurrency < 1)
     throw Error("Invalid jobs");
-  const { dir, plan, profile, sources } = inspect(name);
-  if (plan.doc.practice && mode === "final")
-    console.warn("Practice project. Check NEXT.md before delivery.");
+  const { dir, plan, profile, sources, checks, pendingWork } = inspect(name);
+  if (pendingWork.length && (mode === "final" || record))
+    throw Error(
+      "Finish the rehearsal before final or record. See docs/V51.md.\n" +
+        pendingWork.join("\n"),
+    );
+  const { shared, revision } = fingerprints(dir, plan);
   const native = ["skia", "skia-gl"].includes(plan.doc.renderer);
 
   const out = resolve("out", name, mode),
@@ -291,7 +305,7 @@ export async function render(
     const data = dataFor(plan.doc, c, profile);
     const file = path.join(
       cache,
-      renderKey(data, sources[c.id], mode, engine) + ".mp4",
+      renderKey(data, sources[c.id], mode, [engine, shared]) + ".mp4",
     );
     return { data, file };
   });
@@ -366,7 +380,9 @@ export async function render(
       ),
       plan,
     );
-    report.warnings.push(...guideNotes(plan));
+    report.warnings.push(...pendingWork);
+    report.revision = revision;
+    report.continuity = checks;
     report.art = artReview(temp, plan);
     report.graphics = all.map((j) => ({
       chapter: j.data.chapter.id,

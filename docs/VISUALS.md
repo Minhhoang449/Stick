@@ -1,6 +1,6 @@
-# Từ ý tưởng đến khung hình • Stick V5
+# Từ ý tưởng đến khung hình • Stick V5.1
 
-[Noon Café](../projects/noon-cafe) đặt cùng một quán vào 21 góc nhìn. Tại giây 5, chiếc bánh rời lòng bàn tay. Đến giây 26, máy theo bàn tay đỡ đĩa. Khi nhân vật chọn cứu bà ở giây 38, khán giả cần thấy chính bàn tay ấy buông đĩa. Chọn điểm nhìn theo thứ người xem cần hiểu ở từng khoảnh khắc.
+Mở [Borrowed Light — BentRule Stories](../outputs/Borrowed-Light-720p.mp4). Xem đoạn đỡ ngôi sao ở giây 4–8. Để ý cách ánh mắt, bàn tay và nguồn sáng cùng hướng tới một điểm.
 
 ## Mượn kỹ thuật từ Borrowed Light
 
@@ -20,7 +20,7 @@ Xem [mã chạy được](../projects/light-studies/study.tsx). Tập thử dùn
 
 ## Dùng bộ vẽ trong Remotion
 
-Đọc [hình thể và ánh sáng](../references/visual-grammar.md), [kit gốc](../assets/template/kit.tsx), [Three Doors](../assets/template/Film.tsx) và [các góc máy của Lost Phone](../assets/examples/lost-phone-16x9/Film.tsx). Các ví dụ gốc dùng sân khấu 2560×1440, phụ thuộc âm thanh riêng và có hướng dẫn Shorts. Ở đây lấy kỹ thuật diễn, phối cảnh và căn thời gian. Dùng sân khấu 1920×1080 của V4, chạy từ thư mục gốc bằng CLI trong START-HERE.md.
+Đọc [hình thể và ánh sáng](../references/visual-grammar.md), [kit gốc](../assets/template/kit.tsx), [Three Doors](../assets/template/Film.tsx) và [các góc máy của Lost Phone](../assets/examples/lost-phone-16x9/Film.tsx). Các ví dụ gốc dùng sân khấu 2560×1440, phụ thuộc âm thanh riêng và có hướng dẫn Shorts. Ở đây lấy kỹ thuật diễn, phối cảnh và căn thời gian. Dùng sân khấu 1920×1080 của V5.1, chạy từ thư mục gốc bằng CLI trong START-HERE.md.
 
 Ví dụ dưới đây dùng được trong một chương TSX. Đặt máy gần hơn để thấy vật rời tay, giữ tay và vật cùng điểm neo đến lúc thả. Mỗi tập tự quyết định dùng nét vẽ khác, thêm khớp, đổi chất liệu hoặc kể xuyên suốt một cú máy.
 
@@ -53,7 +53,7 @@ export default function Scene({brand,frame,progress}:SceneProps) {
 
 ## Vẽ bằng Skia
 
-Xem [studio.py](../engine/studio.py) và [art.py](../projects/noon-cafe/art.py). Gọi begin một lần mỗi frame. Các tọa độ dùng mặt phẳng 960×540. track nội suy từ trường from tới to của shot. joint giải khuỷu và bàn tay. Cùng một thời gian toàn chương giúp giữ vị trí bánh và hai tay xuyên các điểm cắt. Cảnh chọn góc riêng hoặc triển khai cách vẽ tùy ý. Đặt renderer là skia trong film.json.
+Xem [art.py của Borrowed Light](../projects/borrowed-light/art.py) để học cách phối cảnh, ánh sáng và diễn xuất trên mặt phẳng 960×540. Đặt renderer là skia trong film.json. [studio.py](../engine/studio.py) cung cấp thêm công cụ vẽ và điều khiển máy.
 
 ## Vòng kiểm tra
 

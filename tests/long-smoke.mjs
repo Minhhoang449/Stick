@@ -1,3 +1,4 @@
+import { artReview } from "../muse/art-review.mjs";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -48,6 +49,8 @@ try {
   assert.equal(report.frames, 21600);
   assert.equal(report.sampledFrames.at(-1), 21599);
   assert.equal(samples(work + "/film.mp4", plan.shots, 30).length, 240);
+  const art = artReview(work + "/film.mp4", plan);
+  assert.equal(art.shots.flatMap((s) => s.samples).length, 720);
   const rapid = Array.from({ length: 720 }, (_, i) => ({
     start: i * 30,
     frames: 30,

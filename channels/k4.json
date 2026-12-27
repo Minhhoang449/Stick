@@ -16,5 +16,11 @@
     "speed": 1,
     "tone": "Witty, precise. Alternate narrator Wise Lighthouse. Comic exchanges among ordinary workers."
   },
-  "lens": "Discover history through ordinary chores, trades and local customs. Check the period, flag invented dialogue and cite historical claims."
+  "lens": "Discover history through ordinary chores, trades and local customs. Check the period, flag invented dialogue and cite historical claims.",
+  "continuity": {
+    "outfit": "brick-red tunic",
+    "prop": "scroll",
+    "gender": "male",
+    "hair": "short swept chestnut"
+  }
 }

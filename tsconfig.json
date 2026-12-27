@@ -13,8 +13,8 @@
   "include": [
     "engine/**/*.ts",
     "engine/**/*.tsx",
-    "projects/lighthouse/**/*.tsx",
-    "projects/light-studies/**/*.tsx",
+    "projects/**/*.tsx",
+    "projects/**/*.ts",
     "templates/start/*.tsx"
   ]
 }

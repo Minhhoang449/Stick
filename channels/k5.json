@@ -16,5 +16,9 @@
     "speed": 1,
     "tone": "Crisp investigative tone. Label dramatized interviews and exchanges."
   },
-  "lens": "Reconstruct real turning points with verifiable sources. Separate facts from conjecture, avoid graphic treatment and fabricated evidence."
+  "lens": "Reconstruct real turning points with verifiable sources. Separate facts from conjecture, avoid graphic treatment and fabricated evidence.",
+  "continuity": {
+    "outfit": "violet jacket",
+    "prop": "case file"
+  }
 }

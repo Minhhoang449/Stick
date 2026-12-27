@@ -16,5 +16,9 @@
     "speed": 1,
     "tone": "Calm and curious. Inner disagreements and everyday dialogue in plain English."
   },
-  "lens": "Make the viewer experience a mental paradox, ordinary habit or glitch. Distinguish an imagined thought experiment from evidence."
+  "lens": "Make the viewer experience a mental paradox, ordinary habit or glitch. Distinguish an imagined thought experiment from evidence.",
+  "continuity": {
+    "outfit": "magenta hoodie",
+    "prop": "triangle"
+  }
 }

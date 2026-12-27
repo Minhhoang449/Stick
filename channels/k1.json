@@ -16,5 +16,9 @@
     "speed": 1,
     "tone": "Flexible, energetic curiosity. Contrast a fast friend with a dry authority figure."
   },
-  "lens": "Explore the social consequences of one unusual power or rule in everyday places. Let the premise change how the world moves."
+  "lens": "Explore the social consequences of one unusual power or rule in everyday places. Let the premise change how the world moves.",
+  "continuity": {
+    "outfit": "cobalt hoodie",
+    "prop": "question bolt"
+  }
 }
