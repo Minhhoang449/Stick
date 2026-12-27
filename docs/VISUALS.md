@@ -1,6 +1,22 @@
-# Từ ý tưởng đến khung hình • Stick V4
+# Từ ý tưởng đến khung hình • Stick V5
 
 [Noon Café](../projects/noon-cafe) đặt cùng một quán vào 21 góc nhìn. Tại giây 5, chiếc bánh rời lòng bàn tay. Đến giây 26, máy theo bàn tay đỡ đĩa. Khi nhân vật chọn cứu bà ở giây 38, khán giả cần thấy chính bàn tay ấy buông đĩa. Chọn điểm nhìn theo thứ người xem cần hiểu ở từng khoảnh khắc.
+
+## Mượn kỹ thuật từ Borrowed Light
+
+![Sáu khung từ phim Borrowed Light](frames/borrowed-light.jpg)
+
+Đọc hàng ngang. Ở giây 6, ánh vàng chạm má phía ngôi sao. Giây 37, ánh mắt và má hồng vẫn đọc được khi nền mờ. Giây 68,7, khoảng tối tách đốm sáng khỏi cửa sổ. Giây 95,3, lông mày và giọt nước mắt kể chuyện. Giây 108,3, các lớp kiến trúc cho thấy độ cao. Giây 169, tia đèn nối nhân vật với thành phố. Thử áp dụng một kỹ thuật phù hợp với vấn đề đang giải quyết.
+
+![Các ví dụ V5 từ K1 đến K6 theo thứ tự hàng ngang](frames/studies.jpg)
+
+Xem [mã chạy được](../projects/light-studies/study.tsx). Tập thử dùng K1 làm kênh chứa, từng cảnh nhập đúng hồ sơ k1 đến k6. Hình K4 và K5 phục vụ thử ánh sáng, không tái hiện tư liệu. Chỉ dựng thử bằng draft hoặc preview để tránh đưa thử nghiệm nhiều kênh vào lịch sử của K1.
+
+- Host dùng finish="painted" mặc định. Figure giữ nét cũ và nhận cùng tùy chọn. Dùng smile từ −1 đến 1, blush từ 0 đến 1, browLift tính bằng đơn vị hình, look theo hướng nhân vật. Khi mood là surprised, miệng mở tròn. Truyền keyLight={{x:1200,y:420,radius:900,color:"#ffd269"}} cùng tọa độ thế giới với vật phát sáng. Đổi tọa độ theo từng frame. Đặt Penumbra ở chân và truyền source tương ứng.
+- Plane dùng from, to, progress và depth. Nền xa thử 0.35, người và đạo cụ 1, vật sát ống kính 1.4. softness tính bằng px. frameSubject([x,y],zoom,[screenX,screenY],roll) trả về góc máy giữ điểm muốn nhìn tại vị trí màn hình đã chọn. Các lớp có thể chuyển động độc lập.
+- SurfacePaint tạo gradient SVG, dùng id riêng rồi fill="url(#id)" cho kính glass, kim loại metal, giấy paper hoặc vải cloth. Air dùng time tính bằng giây và seed cố định để vẽ mưa, tuyết, bụi, sương hoặc bokeh. Grade bao cảnh trước phụ đề. Dùng amount nhỏ để nhuộm màu theo cảm xúc, saturation và contrast mặc định 1. Có thể đổi tất cả theo progress.
+- Trong Skia, sau begin(cv), gọi performer(350,470,frame/fps,scale=1.6,arms="wave",mode="happy",light=.5). Bộ diễn hoạt trích từ Milo hỗ trợ đi, chạy, nắm, vẫy, nghiêng người, chớp mắt, màu áo và biểu tượng tùy chỉnh. Dùng coat=("448aff","1642b5") với hai màu RGB không kèm dấu thăng. badge nhận hàm vẽ ở giữa ngực.
+- Khi render, qa.json → art so từng cảnh với sáu khung tham chiếu. Mỗi ảnh xám 96×54 bỏ vùng dưới, chia 32 ô. separation đo độ chênh giữa vùng nhiều và ít tương phản. edges là tỷ lệ điểm có cạnh mạnh. Công cụ gợi ý xem lại khi separation dưới 55% mức thấp nhất của mẫu hoặc edges trên 155% mức cao nhất. Cảnh thiếu mẫu có sampled=false. Đây là tín hiệu biên tập, không phải điểm chất lượng. Xem diễn xuất và nội dung bằng mắt. Giữ cảnh cách điệu nếu hiệu quả.
 
 ## Dùng bộ vẽ trong Remotion
 

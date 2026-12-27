@@ -1,3 +1,5 @@
+import { guideNotes } from "./guide.mjs";
+import { artReview } from "./art-review.mjs";
 import { editorial, visualCheck } from "./edit.mjs";
 import { reviewMap } from "./review.mjs";
 import { nativeDraw } from "./raster.mjs";
@@ -258,6 +260,8 @@ export async function render(
   if (!Number.isInteger(concurrency) || concurrency < 1)
     throw Error("Invalid jobs");
   const { dir, plan, profile, sources } = inspect(name);
+  if (plan.doc.practice && mode === "final")
+    console.warn("Practice project. Check NEXT.md before delivery.");
   const native = ["skia", "skia-gl"].includes(plan.doc.renderer);
 
   const out = resolve("out", name, mode),
@@ -268,6 +272,7 @@ export async function render(
     [
       "engine/stage.tsx",
       "engine/actors.tsx",
+      "engine/cinema.tsx",
       "engine/figure.tsx",
       "engine/studio.py",
       "engine/motion.ts",
@@ -361,6 +366,8 @@ export async function render(
       ),
       plan,
     );
+    report.warnings.push(...guideNotes(plan));
+    report.art = artReview(temp, plan);
     report.graphics = all.map((j) => ({
       chapter: j.data.chapter.id,
       encoder: probe(j.file).streams[0].tags?.encoder,

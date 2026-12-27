@@ -1,41 +1,24 @@
-# MUSE • Bắt đầu từ đây
+# Stick V5 · Bắt đầu ở thư mục chứa package.json
 
-Đây là bộ sản xuất phim hoạt hình người que 2D dài, khung ngang 16:9. Mở thư mục chứa `package.json` làm thư mục gốc. Người dùng có thể giao việc bằng tiếng Việt. Tác phẩm cho sáu kênh mặc định dùng tiếng Anh Mỹ.
+**Câu lệnh giao việc cho MUSE**
 
-## Lời giao việc có thể dán vào MUSE
+> Làm phim kênh K1 về chiếc ấm lấy mất một phút mỗi lần đun, dài khoảng 3 phút. Đọc SKILL.md và làm từng mục trong docs/QUICK.md. Dùng begin để dựng cảnh thử, tự thay đạo cụ, bối cảnh và hành động cho đúng đề tài. Dùng next khi cần biết bước tiếp. Dựng phim bằng CPU và kiểm tra bản thật. Tự chọn cách kể, nhịp phim và màu sắc. Giữ giọng đọc và kết nối dịch vụ ở trạng thái tắt.
 
-> Hãy đọc START-HERE.md, skills/muse-longform/SKILL.md, docs/DIRECTING.md và hồ sơ đúng kênh. Với kênh [k1–k6], hãy làm phim về [chủ đề], dài khoảng [số phút]. Tự chọn góc nhìn, cấu trúc, diễn xuất và ngôn ngữ hình ảnh riêng cho tập này. Đừng bê cảnh mẫu sang phim mới. Làm trực tiếp trong dự án mới, chưa tạo giọng đọc, chưa gọi dịch vụ MUSE hoặc API ngoài. Nếu có môi trường dựng, hãy xem bản nháp, sửa những điểm yếu thấy được, dựng lại và báo rõ các đoạn đã kiểm tra. Nếu chỉ đọc được tài liệu, hãy bàn giao kịch bản, kế hoạch cảnh và mã khả thi, ghi rõ phần chưa chạy.
+Thay tên kênh, đề tài và số phút. Dùng [hướng dẫn theo bước](docs/QUICK.md) cho dự án mới. Đối với tập đang làm, mở NEXT.md và film.json của tập ấy.
 
-Thay phần trong ngoặc vuông theo tập. Ví dụ “K2, bảy đêm trong nhà ga nổi chỉ còn một cục pin, khoảng 9 phút”. Những quyết định sáng tạo còn lại thuộc về đạo diễn.
+| Chọn một kênh | Mấu chốt của tập |
+|---|---|
+| [K1 BentRule](channels/k1.json) | Ai chịu hậu quả đầu tiên khi thế giới đổi luật? |
+| [K2 DayLog](channels/k2.json) | Hôm nay nhân vật mất lựa chọn nào? |
+| [K3 ParadoxLoop](channels/k3.json) | Người xem đang tin vào giả định nào? |
+| [K4 EraDay](channels/k4.json) | Một việc thường ngày diễn ra ra sao ở thời kỳ này? |
+| [K5 CaseTurn](channels/k5.json) | Manh mối nào có căn cứ và làm đổi giả thuyết? |
+| [K6 RuleList](channels/k6.json) | Tại sao người trực lại muốn phá luật? |
 
-Để dựng phim, hãy đọc [Kỹ thuật tạo hình V4](docs/VISUALS.md), làm một đoạn có hành động trên timeline thật, xem lại hình rồi phát triển phần còn lại. [Noon Café](projects/noon-cafe) có 21 cảnh thay đổi cỡ hình trong một quán.
+## Xem hình trước khi dựng
 
-## Chọn đúng tài liệu
+[Borrowed Light](docs/frames/borrowed-light.jpg) cho thấy cách đặt ánh sáng, hướng mắt và tách lớp. [Sáu cảnh V5](docs/frames/studies.jpg) minh họa các cách biến đổi. Mỗi kênh có thể dùng hình thức mới cho từng tập.
 
-1. Đọc [vai trò đạo diễn](skills/muse-longform/SKILL.md) và [cẩm nang](docs/DIRECTING.md). Chọn hồ sơ dựa vào brief.
-2. [K1 BentRule](channels/k1.json) · [K2 DayLog](channels/k2.json) · [K3 ParadoxLoop](channels/k3.json) · [K4 EraDay](channels/k4.json) · [K5 CaseTurn](channels/k5.json) · [K6 RuleList](channels/k6.json).
-3. [Thao tác và định dạng](docs/MUSE.md) · [nhịp phim, QA và CPU](docs/EDITING.md). Đọc mục tự viết cảnh khi chính MUSE đang làm việc trong repo. Việc thiết lập dịch vụ và giọng nói để sau.
-4. [Lighthouse](projects/lighthouse/film.json) minh họa React/Remotion. [Borrowed Light](projects/borrowed-light/film.json) minh họa phim hoạt hình 3 phút. Chỉ tham khảo kỹ thuật, không dùng hai phim làm kịch bản mặc định.
+Muốn thử bộ vẽ, chạy `npm ci` nếu chưa cài rồi `node muse/cli.mjs render light-studies --mode draft`. Cần Node 22.12+, Chrome hoặc Chromium, FFmpeg 7+ và ffprobe. Dùng `npm.cmd` trong PowerShell nếu cần.
 
-## Khi có máy chạy mã
-
-Chạy từ thư mục gốc với Node 22.12+, Python 3, FFmpeg 7+, ffprobe và Chrome/Chromium. Cài thư viện từ lockfile một lần nếu máy chưa có. Việc cài có thể cần mạng. Trên Windows có thể dùng `npm.cmd` thay cho `npm`.
-
-```sh
-npm ci
-npm run check
-npm test
-node muse/cli.mjs channels
-node muse/cli.mjs check lighthouse
-node muse/cli.mjs render lighthouse --mode draft
-```
-
-Với tập mới, thay mã mẫu và chủ đề trước khi chạy. Lệnh `new` chỉ tạo brief. Đọc brief, đặt nguồn tư liệu trong `sources` khi cần, viết `film.json` và các cảnh theo tài liệu. Khi chưa dùng giọng đọc, đặt `"speech": false`, chỉ khai báo các track có thật. Không dùng `direct`, `tts`, `voice` hay script tạo giọng mẫu trong quy trình hiện tại. Không tự xuất bản hay gửi dữ liệu đi.
-
-```sh
-node muse/cli.mjs new floating-station k2 "Seven nights in a floating station" --seconds 540
-```
-
-Sau khi có mã, chạy `check`, dựng nháp và làm vòng xem lại trong cẩm nang. Đối chiếu `out/<id>/<mode>/review.md` với chính video. Phim Skia dùng Python theo [hướng dẫn CPU](docs/EDITING.md). Nếu chưa có máy dựng, giữ nguyên các tệp để bàn giao.
-
-Repo Long-form không mang theo môi trường Python, thư viện Node, tài khoản, bộ nhớ dự án khác hay giọng mẫu. Lịch sử so sánh giữa các tập sẽ tích lũy trên máy dựng khi xuất bản final. Giữ lại thư mục `.muse/memory/` riêng cho các lần sau.
+Tra cứu thêm theo nhu cầu trong [tạo hình](docs/VISUALS.md), [đạo diễn](docs/DIRECTING.md), [dựng CPU](docs/EDITING.md) và [định dạng tập](docs/MUSE.md).

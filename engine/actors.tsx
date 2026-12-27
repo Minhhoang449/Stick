@@ -60,7 +60,7 @@ const badges = {
 };
 type Channel = keyof typeof badges;
 const wardrobe: Record<Channel, Partial<FigureProps>> = {
-  k1: { hair: "tuft", scarf: "#234baf" },
+  k1: { hair: "tuft" },
   k2: {
     hair: "none",
     headwear: (
@@ -82,7 +82,12 @@ const wardrobe: Record<Channel, Partial<FigureProps>> = {
     hair: "none",
     scarf: "#421979",
     headwear: (
-      <path d="M-76 -36H76V-45H48L39 -81H-39L-48 -45H-76Z" fill="#241a39" />
+      <path
+        d="M-76 -36H76V-45H48L39 -81H-39L-48 -45H-76Z"
+        fill="#332448"
+        stroke="#84729e"
+        strokeWidth="2.5"
+      />
     ),
   },
   k6: {
@@ -106,6 +111,7 @@ export function Host({ brand, frame, pose, ...p }: HostProps) {
   const id = brand.id as Channel;
   return (
     <Figure
+      finish="painted"
       coat={brand.palette.coat}
       blink={blinkAt(frame)}
       badge={badges[id]}

@@ -1,0 +1,50 @@
+{
+  "channel": "k1",
+  "topic": "Light studies • six channel art tests",
+  "fps": 24,
+  "speech": false,
+  "chapters": [
+    {
+      "id": "study",
+      "title": "Six independent looks",
+      "shots": [
+        {
+          "id": "k1",
+          "idea": "Golden paper plane above the city",
+          "frames": 65,
+          "camera": "tracking"
+        },
+        {
+          "id": "k2",
+          "idea": "Headlamp and a campfire in snow",
+          "frames": 73,
+          "camera": "wide"
+        },
+        {
+          "id": "k3",
+          "idea": "Two clocks moving in opposite directions",
+          "frames": 80,
+          "camera": "roll"
+        },
+        {
+          "id": "k4",
+          "idea": "Paper lantern at dusk",
+          "frames": 69,
+          "camera": "tilt"
+        },
+        {
+          "id": "k5",
+          "idea": "A mark through a magnifying glass",
+          "frames": 62,
+          "camera": "detail"
+        },
+        {
+          "id": "k6",
+          "idea": "An unexpected visitor at the end of the hall",
+          "frames": 83,
+          "camera": "push"
+        }
+      ]
+    }
+  ]
+}

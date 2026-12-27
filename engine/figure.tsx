@@ -78,6 +78,17 @@ export type FigureProps = {
   labCoat?: boolean;
   headTilt?: number;
   bob?: number;
+  finish?: "classic" | "painted";
+  keyLight?: {
+    x: number;
+    y: number;
+    color: string;
+    radius: number;
+    power?: number;
+  };
+  smile?: number;
+  blush?: number;
+  browLift?: number;
   badge?: React.ReactNode;
   headwear?: React.ReactNode;
   airborne?: boolean;
@@ -97,13 +108,26 @@ export const Face: React.FC<{
   look: [number, number];
   blink: number;
   cy: number;
-}> = ({ mood, look, blink, cy }) => {
+  painted?: boolean;
+  blush?: number;
+  smile?: number;
+  browLift?: number;
+}> = ({
+  mood,
+  look,
+  blink,
+  cy,
+  painted,
+  blush = 0.52,
+  smile,
+  browLift = 0,
+}) => {
   const [lx, ly] = look;
   const ey = cy - 4 + ly;
   const eh = (mood === "surprised" ? 13 : 10) * blink;
   const brow = (side: -1 | 1) => {
     const bx = side * 22 + lx,
-      by = cy - 30 + ly;
+      by = cy - 30 + ly - browLift;
     // inner end = towards the nose
     const inner = {
       neutral: 0,
@@ -143,14 +167,33 @@ export const Face: React.FC<{
   return (
     <g>
       {[-1, 1].map((side) => (
-        <ellipse
-          key={side}
-          cx={side * 21 + lx}
-          cy={ey}
-          rx={6.5}
-          ry={Math.max(1.5, eh)}
-          fill={INK}
-        />
+        <g key={side}>
+          {painted && (
+            <ellipse
+              cx={side * 34 + lx * 0.6}
+              cy={cy + 14}
+              rx="9"
+              ry="4.6"
+              fill="#ee8973"
+              opacity={blush}
+            />
+          )}
+          <ellipse
+            cx={side * 21 + lx}
+            cy={ey}
+            rx={6.5}
+            ry={Math.max(1.5, eh)}
+            fill={INK}
+          />
+          {painted && blink > 0.45 && (
+            <circle
+              cx={side * 21 + lx + 2}
+              cy={ey - 3}
+              r={2.1 * blink}
+              fill="#fffcf7"
+            />
+          )}
+        </g>
       ))}
       {brow(-1)}
       {brow(1)}
@@ -158,7 +201,9 @@ export const Face: React.FC<{
         <ellipse cx={mx} cy={my + 2} rx={8} ry={10} fill={INK} />
       ) : (
         <path
-          d={mouth}
+          d={
+            smile == null ? mouth : `M ${mx - 13} ${my} q 13 ${18 * smile} 26 0`
+          }
           stroke={INK}
           strokeWidth={5.5}
           fill="none"
@@ -170,6 +215,8 @@ export const Face: React.FC<{
   );
 };
 export const Figure: React.FC<FigureProps> = (p) => {
+  const uid = "actor" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const painted = p.finish === "painted";
   const s = p.s ?? 1,
     fc = p.facing ?? 1,
     w = p.walk ?? 0;
@@ -177,7 +224,7 @@ export const Figure: React.FC<FigureProps> = (p) => {
   const bob = (p.bob ?? 0) + (walking ? Math.abs(Math.sin(w)) * 6 : 0);
   const hipY = -150 - bob,
     shY = -282 - bob,
-    headY = -352 - bob;
+    headY = (painted ? -371 : -352) - bob;
   const step = walking ? Math.sin(w) * 34 : 0;
   const lift = (ph: number) => (walking ? Math.max(0, Math.sin(ph)) * 14 : 0);
   const feet: [number, number][] = [
@@ -198,6 +245,20 @@ export const Figure: React.FC<FigureProps> = (p) => {
   const blink = p.blink ?? 1;
   return (
     <g transform={`translate(${p.x} ${p.y}) scale(${s * fc} ${s})`}>
+      {painted && (
+        <defs>
+          <linearGradient id={uid + "cloth"} x1="0%" y1="0%" x2="35%" y2="100%">
+            <stop stopColor={mix(coat, "#fff6df", 0.26)} />
+            <stop offset=".52" stopColor={coat} />
+            <stop offset="1" stopColor={mix(coat, "#101433", 0.43)} />
+          </linearGradient>
+          <radialGradient id={uid + "paper"} cx=".42" cy=".21" r=".84">
+            <stop stopColor="#fffffd" />
+            <stop offset=".68" stopColor="#fff7e9" />
+            <stop offset="1" stopColor="#c2cce8" />
+          </radialGradient>
+        </defs>
+      )}
       {!p.airborne && (
         <ellipse cx={0} cy={2} rx={70} ry={11} fill="#000" opacity={0.22} />
       )}
@@ -239,7 +300,7 @@ export const Figure: React.FC<FigureProps> = (p) => {
       {/* torso: one costume colour */}
       <path
         d={`M ${-46},${shY} Q 0,${shY - 16} 46,${shY} L ${p.labCoat ? 62 : 56},${hipY + 6} Q 0,${hipY + 18} ${p.labCoat ? -62 : -56},${hipY + 6} Z`}
-        fill={coat}
+        fill={painted ? `url(#${uid}cloth)` : coat}
         stroke={INK}
         strokeWidth={LINE}
         strokeLinejoin="round"
@@ -266,6 +327,20 @@ export const Figure: React.FC<FigureProps> = (p) => {
           strokeLinecap="round"
         />
       )}
+      {painted && !p.labCoat && (
+        <g>
+          <path
+            d={`M-44 ${shY + 6} Q-7 ${shY + 54} 45 ${shY + 6} L40 ${shY - 11} H-41 Z`}
+            fill={mix(coat, "#0c143d", 0.46)}
+          />
+          <path
+            d={`M-12 ${shY + 24}l-3 31 M10 ${shY + 24}l5 27`}
+            stroke="#fff6e1"
+            strokeWidth={4}
+            strokeLinecap="round"
+          />
+        </g>
+      )}
       {p.scarf && (
         <path
           d={`M -38,${shY - 6} Q 0,${shY + 18} 38,${shY - 6} L 34,${shY + 10} Q 0,${shY + 32} -34,${shY + 10} Z M 18,${shY + 14} l 8,44 l 16,-4 l -10,-40`}
@@ -277,7 +352,9 @@ export const Figure: React.FC<FigureProps> = (p) => {
       )}
       <g transform={`translate(0 ${shY + 69})`}>{p.badge}</g>
       {/* head */}
-      <g transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 50})`}>
+      <g
+        transform={`rotate(${p.headTilt ?? 0} 0 ${headY + 50}) translate(0 ${headY}) scale(${painted ? 1.53 : 1}) translate(0 ${-headY})`}
+      >
         {p.hair === "bun" && (
           <g>
             <circle
@@ -294,10 +371,20 @@ export const Figure: React.FC<FigureProps> = (p) => {
           cx={0}
           cy={headY}
           r={62}
-          fill="#fbfbf8"
+          fill={painted ? `url(#${uid}paper)` : "#fbfbf8"}
           stroke={INK}
           strokeWidth={LINE}
         />
+        {painted && p.keyLight && (
+          <Bounce
+            light={p.keyLight}
+            x={p.x}
+            y={p.y + headY * s}
+            cy={headY}
+            facing={fc}
+            tilt={p.headTilt ?? 0}
+          />
+        )}
         {p.hair === "bun" && (
           <path
             d={`M ${-60},${headY - 12} Q ${-56},${headY - 66} 0,${headY - 64} Q ${56},${headY - 66} ${60},${headY - 12} Q 30,${headY - 40} 0,${headY - 40} Q -30,${headY - 40} ${-60},${headY - 12} Z`}
@@ -307,18 +394,30 @@ export const Figure: React.FC<FigureProps> = (p) => {
             strokeLinejoin="round"
           />
         )}
-        {(p.hair ?? "tuft") === "tuft" && (
+        {painted && (p.hair ?? "tuft") === "tuft" ? (
           <path
-            d={`M -10,${headY - 60} q 2,-26 22,-24 q -16,6 -8,22`}
-            fill="none"
-            stroke={INK}
-            strokeWidth={6}
-            strokeLinecap="round"
-            strokeLinejoin="round"
+            transform={`translate(0 ${headY})`}
+            d="M-39 -51L-49 -73L-15 -60L-19 -79L20 -60L7 -55L-12 -50Z"
+            fill={INK}
           />
+        ) : (
+          (p.hair ?? "tuft") === "tuft" && (
+            <path
+              d={`M -10,${headY - 60} q 2,-26 22,-24 q -16,6 -8,22`}
+              fill="none"
+              stroke={INK}
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          )
         )}
         <g transform={`translate(0 ${headY})`}>{p.headwear}</g>
         <Face
+          painted={painted}
+          smile={p.smile}
+          blush={p.blush}
+          browLift={p.browLift}
           mood={p.mood ?? "neutral"}
           look={p.look ?? [0, 0]}
           blink={blink}
@@ -378,3 +477,43 @@ export const blinkAt = (f: number, seed = 0) => {
   const q = (f + seed * 41) % 104;
   return q < 4 ? Math.abs(Math.cos((q / 4) * Math.PI)) * 0.9 + 0.1 : 1;
 };
+
+function Bounce({
+  light,
+  x,
+  y,
+  cy,
+  facing,
+  tilt,
+}: {
+  light: NonNullable<FigureProps["keyLight"]>;
+  x: number;
+  y: number;
+  cy: number;
+  facing: number;
+  tilt: number;
+}) {
+  const id = "bounce" + React.useId().replace(/[^a-zA-Z0-9]/g, "");
+  const dx = (light.x - x) * facing,
+    dy = light.y - y;
+  const theta = Math.atan2(dy, dx) - (tilt * Math.PI) / 180;
+  const strength =
+    clamp01(1 - Math.hypot(dx, dy) / Math.max(1, light.radius)) *
+    (light.power ?? 0.85);
+  return (
+    <g opacity={clamp01(strength)}>
+      <defs>
+        <radialGradient
+          id={id}
+          cx={0.5 + 0.39 * Math.cos(theta)}
+          cy={0.5 + 0.39 * Math.sin(theta)}
+          r=".68"
+        >
+          <stop stopColor={light.color} />
+          <stop offset="1" stopColor={light.color} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cy={cy} r={58} fill={`url(#${id})`} />
+    </g>
+  );
+}

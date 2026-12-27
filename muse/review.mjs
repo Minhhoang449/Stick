@@ -25,6 +25,7 @@ export function reviewMap(plan, report) {
     if (!notes.has(key)) notes.set(key, []);
     notes.get(key).push(detail);
   };
+  for (const flag of report.art?.flags ?? []) note(flag.shot, flag.detail);
   for (const issue of report.edit.issue) note(issue.shot, issue.detail);
   for (const layout of report.visual.layouts ?? [])
     note(layout.shot, layout.detail);

@@ -2,6 +2,7 @@ import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
 export * from "./motion";
 export * from "./actors";
+export * from "./cinema";
 export type Shot = {
   id: string;
   frames: number;

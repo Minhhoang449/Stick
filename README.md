@@ -1,6 +1,10 @@
-# MUSE Long-form V4
+# MUSE Long-form V5
 
 **[Bắt đầu với MUSE](START-HERE.md) · [Cẩm nang đạo diễn cho sáu kênh](docs/DIRECTING.md)**
+
+[MUSE từng bước](docs/QUICK.md) · [Thử sáu kênh](projects/light-studies) · [Khung hình Borrowed Light](docs/frames/borrowed-light.jpg)
+
+![Sáu cảnh minh họa được dựng bằng CPU](docs/frames/studies.jpg)
 
 [Noon Café](projects/noon-cafe) · [Bộ diễn viên và camera](engine/actors.tsx) · [Mẫu gốc và kỹ thuật tích hợp](docs/VISUALS.md)
 
@@ -18,4 +22,4 @@ npm.cmd test
 npm.cmd run demo
 ```
 
-Repo Long-form giữ phần sản xuất phim dài, ba dự án minh họa và giấy phép MIT. Mã gốc từ [SandeshYaar/stick-figure-shorts](https://github.com/SandeshYaar/stick-figure-shorts). Dự án [Borrowed Light](projects/borrowed-light) dài 3 phút có thể dựng phần hình bằng CPU. Repo không kèm tệp âm thanh. Xem [hướng dẫn hiệu ứng và nhạc tùy chọn](docs/EDITING.md) để phối âm trên máy dựng. Bản Lighthouse dùng để thử hình, không kèm giọng đọc. Không cần thiết lập MUSE hay TTS.
+Repo Long-form giữ phần sản xuất phim dài, bốn dự án minh họa và giấy phép MIT. Mã gốc từ [SandeshYaar/stick-figure-shorts](https://github.com/SandeshYaar/stick-figure-shorts). Dự án [Borrowed Light](projects/borrowed-light) dài 3 phút có thể dựng phần hình bằng CPU. Repo không kèm tệp âm thanh. Xem [hướng dẫn hiệu ứng và nhạc tùy chọn](docs/EDITING.md) để phối âm trên máy dựng. Bản Lighthouse dùng để thử hình, không kèm giọng đọc. Không cần thiết lập MUSE hay TTS.

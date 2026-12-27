@@ -1,3 +1,4 @@
+import { begin, nextStep } from "./guide.mjs";
 import { editorial } from "./edit.mjs";
 import { parseArgs } from "node:util";
 import { brand, project } from "./core.mjs";
@@ -24,6 +25,12 @@ try {
         const c = brand("k" + i);
         console.log(c.id, c.name, "—", c.niche);
       }
+      break;
+    case "begin":
+      console.log(begin(name, args[0], args.slice(1).join(" "), v));
+      break;
+    case "next":
+      console.log(nextStep(name));
       break;
     case "new":
       console.log(start(name, args[0], args.slice(1).join(" "), v));
@@ -64,7 +71,7 @@ try {
       break;
     default:
       console.log(
-        'npm run muse -- channels | new ID k1 "Topic" [--seconds 720] | direct ID | accept ID --reviewed | voice ID CHAPTER FILE [TRANSCRIPT] | tts ID CHAPTER VOICE_ID | conform ID CHAPTER TRANSCRIPT [--lead 0] | check ID | render ID --mode draft|preview|final',
+        'npm run muse -- channels | begin ID k1 "Topic" [--seconds 720] | next ID | new ID k1 "Topic" [--seconds 720] | direct ID | accept ID --reviewed | voice ID CHAPTER FILE [TRANSCRIPT] | tts ID CHAPTER VOICE_ID | conform ID CHAPTER TRANSCRIPT [--lead 0] | check ID | render ID --mode draft|preview|final',
       );
       if (cmd) process.exitCode = 1;
   }
